@@ -1,6 +1,7 @@
 {{ define "main" }}
 
 <div id="home-jumbotron" class="jumbotron text-center mybg-dark">
+  {{ if eq .Section "projects" }}<p><a href="{{ "projects/" | relURL }}">← Back to portfolio</a></p>{{ end }}
   <h1 class="title">{{ .Title }}</h1>
   {{ if or .Params.repository .Params.live }}
   <div class="d-flex align-items-center justify-content-center">

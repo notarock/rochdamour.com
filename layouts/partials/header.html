@@ -1,9 +1,12 @@
 <div id="nav-border" class="container">
-    <nav id="nav" class="nav justify-content-between align-items-center px-5">
-        <p class="nav-link dancing-text mb-0" href="/">Roch D'Amour</p>
+    <nav id="nav" class="nav justify-content-between align-items-center px-5" aria-label="Main navigation">
+        <a class="nav-link dancing-text mb-0 wordmark" href="/">Roch D'Amour</a>
         <div class="d-flex">
+        {{ $page := . }}
         {{ range .Site.Menus.main }}
-        <a class="nav-link" href="{{ .URL }}">
+        {{ $current := $page.IsMenuCurrent "main" . }}
+        {{ $section := and (eq .Page.Section "projects") (eq $page.Section "projects") }}
+        <a class="nav-link{{ if or $current $section }} is-current{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ else if $section }} aria-current="true"{{ end }}>
         {{ if .Pre }}
         {{ $icon := printf "<i data-feather=\"%s\"></i> " .Pre | safeHTML }}
         {{ $icon }}
