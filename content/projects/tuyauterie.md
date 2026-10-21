@@ -8,7 +8,6 @@ summary: 'A collection of reusable GitHub Actions workflows to streamline CI/CD 
 params:
   repository: 'https://github.com/notarock/tuyauterie'
   image: '/projects/tuyauterie/water-pipe.jpg'
-  preview_image: '/projects/tuyauterie/graph.png'
 tags:
   - DevOps
   - CI/CD
