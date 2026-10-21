@@ -4,7 +4,7 @@
         <div class="d-flex">
         {{ $page := . }}
         {{ range .Site.Menus.main }}
-        {{ $current := $page.IsMenuCurrent "main" . }}
+        {{ $current := or ($page.IsMenuCurrent "main" .) (eq $page.RelPermalink .URL) }}
         {{ $section := and (eq .Page.Section "projects") (eq $page.Section "projects") }}
         <a class="nav-link{{ if or $current $section }} is-current{{ end }}" href="{{ .URL }}"{{ if $current }} aria-current="page"{{ else if $section }} aria-current="true"{{ end }}>
         {{ if .Pre }}

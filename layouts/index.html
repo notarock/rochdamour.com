@@ -1,7 +1,22 @@
 {{ define "main" }}
-<div style="position: relative; overflow: hidden; width: 100%; height: 100vh; margin: 0; padding: 0; display: block;">
-  <div class="jumbotron page-intro">
-    <h1 class="title">Hello 👋</h1>
+<section class="home-intro mini-padding" aria-labelledby="home-title">
+  <div>
+    <h1 id="home-title">{{ .Title }}</h1>
+    <p class="home-subtitle">{{ .Params.subtitle }}</p>
+    <div class="home-copy">{{ .Content }}</div>
+    <div class="home-actions">
+      <a class="primary-link" href="{{ "projects/" | relURL }}">Explore my work</a>
+      <a href="mailto:roch.damour@gmail.com">Get in touch</a>
+    </div>
   </div>
-</div>
+  <img class="home-portrait" src="/notarock.png" alt="Roch D'Amour outdoors in the Québec countryside" width="460" height="460" />
+</section>
+
+<section class="mini-padding home-work" aria-labelledby="selected-work">
+  <h2 id="selected-work">Selected work</h2>
+  {{ range (where (where .Site.RegularPages "Section" "projects") "Params.featured" true).ByWeight }}
+    {{ partial "featured-project.html" . }}
+  {{ end }}
+  <p class="all-projects"><a href="{{ "projects/" | relURL }}">See all projects</a></p>
+</section>
 {{ end }}

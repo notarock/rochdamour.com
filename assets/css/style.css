@@ -140,6 +140,21 @@ a:has(.project-card):hover { text-decoration: none; }
 .experiment h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
 .experiment p { max-width: 48rem; margin-bottom: 0.5rem; }
 
+.home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space);
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+.home-subtitle { font-size: 1.3rem; color: var(--text); margin-bottom: 1.5rem; }
+.home-copy { color: var(--muted); max-width: 48ch; }
+.home-portrait { width: 100%; max-width: 320px; height: auto; justify-self: end; border-radius: 6px; }
+.home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+.primary-link, .primary-link:visited { display: inline-block; background: var(--accent); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 4px; font-weight: 500; }
+.primary-link:hover { background: var(--text); color: var(--bg); text-decoration: none; }
+.all-projects { margin-top: 1.5rem; }
+
 .shortcodes-note, .shortcodes-emphasis {
     background: var(--surface);
     border-left: 2px solid var(--accent);
@@ -167,6 +182,8 @@ footer h5 { color: var(--text); }
 }
 
 @media (max-width: 767px) {
+    .home-intro { grid-template-columns: 1fr; gap: 2rem; }
+    .home-portrait { width: 180px; justify-self: start; }
     .featured-project { grid-template-columns: 1fr; gap: 1.5rem; }
     .project-preview { max-height: 240px; }
     #nav { justify-content: center; gap: 0; }
