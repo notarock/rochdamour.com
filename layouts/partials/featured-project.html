@@ -8,14 +8,13 @@
   </div>
   {{ if eq .File.ContentBaseName "tuyauterie" }}
   <figure class="workflow-preview">
-    <figcaption>One config, shared workflows</figcaption>
-    <div class="workflow-file"><code>.tuyauterie.yaml</code></div>
+    <figcaption><code>.tuyauterie.yaml</code></figcaption>
     <ol class="workflow-stages" role="list">
-      <li><strong>Build</strong><span>Go, Python, Nix or Node. Docker when a Dockerfile is present.</span></li>
-      <li><strong>Publish</strong><span>Tagged or rolling releases, as configured.</span></li>
-      <li><strong>GitOps</strong><span>Update deployment manifests when enabled for a release.</span></li>
+      <li>Build</li>
+      <li>Publish</li>
+      <li>GitOps</li>
     </ol>
-    <p class="workflow-caption">Simplified from the reusable GitHub Actions workflow.</p>
+    <p class="workflow-caption">Language and Docker builds, with configured release rules and optional GitOps updates.</p>
   </figure>
   {{ else }}
   <div class="project-preview{{ if not .Params.preview_image }} project-artwork{{ end }}">

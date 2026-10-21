@@ -134,17 +134,12 @@ a:has(.project-card):hover { text-decoration: none; }
 .project-preview img { display: block; width: 100%; height: auto; }
 .project-artwork { border: 0; }
 .project-artwork img { width: 160px; height: 160px; object-fit: contain; margin: auto; border-radius: 8px; }
-.workflow-preview { margin: 0; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
-.workflow-preview figcaption, .workflow-caption { color: var(--muted); font-size: 0.85rem; }
-.workflow-file { margin-block: 0.75rem 1.5rem; }
-.workflow-file code { color: var(--accent); font-size: 0.95rem; }
-.workflow-stages { list-style: none; margin: 0 0 0 0.25rem; padding-left: 1.25rem; border-left: 1px solid var(--border); }
-.workflow-stages li { position: relative; }
-.workflow-stages li + li { margin-top: 1.25rem; }
-.workflow-stages li::before { content: ""; position: absolute; top: 0.75rem; left: -1.25rem; width: 0.75rem; border-top: 1px solid var(--accent); }
-.workflow-stages strong { display: block; font-weight: 500; }
-.workflow-stages span { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
-.workflow-caption { margin: 1.5rem 0 0; }
+.workflow-preview { margin: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.workflow-preview code { color: var(--accent); font-size: 0.9rem; }
+.workflow-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 1rem 0; padding: 0; }
+.workflow-stages li { position: relative; font-size: 0.95rem; }
+.workflow-stages li + li::before { content: "→"; position: absolute; left: -1.25rem; color: var(--muted); }
+.workflow-caption { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin: 0; }
 .project-summary p, .experiment p { color: var(--muted); }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; list-style: none; padding: 0; color: var(--muted); font-size: 0.85rem; }
 .experiments { margin-top: 4rem; }
