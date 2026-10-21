@@ -107,9 +107,16 @@ a:has(.project-card):hover { text-decoration: none; }
 .project-thumbnail { max-height: 300px; width: 100%; object-fit: cover; border-radius: 6px; }
 .project-image { max-height: 400px; max-width: 100%; height: auto; }
 
-.slop-badge { position: absolute; top: 0; right: 0; width: 100px; height: 100px; overflow: hidden; pointer-events: none; z-index: 2; }
-.slop-badge::before { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 100px 100px 0; border-color: transparent var(--accent) transparent transparent; }
-.slop-badge span { position: absolute; top: 18px; right: 4px; width: 55px; text-align: center; font-size: 0.65rem; font-weight: 600; color: var(--bg); transform: rotate(45deg); line-height: 1.3; }
+.ai-badge {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
 
 .shortcodes-note, .shortcodes-emphasis {
     background: var(--surface);
