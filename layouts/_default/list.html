@@ -1,12 +1,22 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ range .Pages.ByPublishDate.Reverse }}
-  <p>
-    <h3><a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<div class="jumbotron page-intro">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ if eq .Kind "term" }}Projects tagged {{ .Title }}.{{ else }}Browse projects by topic.{{ end }}</p>
+</div>
+<div class="mini-padding topic-list{{ if eq .Kind "taxonomy" }} topic-index{{ end }}">
+  {{ range .Pages.ByTitle }}
+  <article class="topic-entry">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ if .IsPage }}
+    <p>{{ .Summary }}</p>
     {{ partial "metadata.html" . }}
-    <a class="summary" href="{{ .RelPermalink }}">
-      <p>{{ .Summary }}</p>
-    </a>
-  </p>
-{{ end }}
+    {{ else }}
+    <p class="text-muted">{{ len .Pages }} project{{ if ne (len .Pages) 1 }}s{{ end }}</p>
+    {{ end }}
+  </article>
+  {{ else }}
+  <p>No projects in this collection yet.</p>
+  {{ end }}
+  <p><a href="{{ "projects/" | relURL }}">Browse all projects</a></p>
+</div>
 {{ end }}

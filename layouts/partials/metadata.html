@@ -1,13 +1,16 @@
+{{ if not .PublishDate.IsZero }}
 <p class="project-meta-row text-muted">
   {{ $dateTime := .PublishDate.Format "2006-01-02" }} {{ $dateFormat :=
   .Site.Params.dateFormat | default "Jan 2, 2006" }}
-  <i class="p-1" data-feather="calendar"></i>
+  <i class="p-1" data-feather="calendar" aria-hidden="true"></i>
   <time datetime="{{ $dateTime }}">{{ .PublishDate.Format $dateFormat }}</time>
 </p>
+{{ end }}
+{{ with .GetTerms "tags" }}
 <p class="project-meta-row">
-  {{ with .Params.tags }}
-  <i class="m-1 p-1" data-feather="tag"></i>
-  {{ range . }} {{ $href := print (absURL "tags/") (urlize .) }}
-  <a href="{{ $href }}">{{ . }}</a>
-  {{ end }} {{ end }}
+  <i class="m-1 p-1" data-feather="tag" aria-hidden="true"></i>
+  {{ range . }}
+  <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+  {{ end }}
 </p>
+{{ end }}
