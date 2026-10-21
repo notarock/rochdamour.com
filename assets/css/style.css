@@ -12,6 +12,48 @@ body {
     flex-direction: column;
 }
 
+@media (max-width: 767px) {
+    #nav {
+        padding: 0.75rem 1rem !important;
+        justify-content: center !important;
+    }
+
+    #nav > div {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #nav .nav-link {
+        margin: 0;
+        padding: 0.5rem 0.75rem;
+        white-space: nowrap;
+    }
+
+    main .mini-padding {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .about-content > .d-flex {
+        flex-direction: column;
+        margin-bottom: 1.5rem;
+    }
+
+    .about-content > .d-flex > img {
+        order: -1;
+    }
+
+    .about-content > .d-flex > span {
+        width: 100%;
+    }
+
+    .project-card .project-thumbnail {
+        max-height: 180px;
+        width: auto;
+        object-fit: contain;
+    }
+}
+
 header {
     flex-shrink: 0;
     position: relative;
