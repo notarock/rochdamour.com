@@ -17,7 +17,7 @@ resumes:
   - language: Français
     url: /files/Roch_Damour-CV-fr-2026.pdf
   - language: English
-    url: /files/Roch_Damour-CV-en-2024.pdf
+    url: /files/Roch_Damour-CV-en-2026.pdf
 ---
 
 ## At work

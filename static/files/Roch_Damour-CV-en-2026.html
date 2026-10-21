@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roch D'Amour — English résumé, 2026</title>
+  <meta name="description" content="English edition of Roch D'Amour's 2026 résumé: DevOps, site reliability, and platform engineering." />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e5e7eb; color: #18202a; font: 9pt/1.35 Arial, sans-serif; }
+    .resume { width: 210mm; margin: 2rem auto; padding: 12mm; background: white; display: grid; grid-template-columns: 60mm minmax(0, 1fr); gap: 7mm; }
+    aside { background: #eef0f3; padding: 4mm; font-size: 8.5pt; line-height: 1.27; }
+    h1 { font-size: 19pt; line-height: 1.1; margin: 0 0 2mm; }
+    h2 { font-size: 11pt; margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid #657386; }
+    h3 { font-size: 10pt; margin: 3mm 0 0; }
+    p { margin: 0 0 2mm; }
+    a { color: #243d58; text-underline-offset: 2px; }
+    a:focus-visible { outline: 2px solid #243d58; outline-offset: 3px; }
+    ul { margin: 2mm 0 3mm; padding-left: 4mm; }
+    li + li { margin-top: 1.25mm; }
+    .role { font-size: 10pt; margin-bottom: 3mm; }
+    .contact { font-size: 8pt; overflow-wrap: anywhere; }
+    .skill { font-weight: bold; margin: 2mm 0 0.5mm; }
+    .job-title { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+    .job-title h3 { margin: 0; }
+    .job-title time { white-space: nowrap; font-size: 8pt; }
+    .job-role { font-size: 8.5pt; color: #465569; margin-bottom: 1mm; }
+    .experience > h2:first-child { margin-top: 0; }
+    .education p { margin-bottom: 1mm; }
+    .edition { font-size: 8pt; color: #465569; margin-top: 4mm; }
+    aside h2 { font-size: 10.5pt; margin: 3mm 0 1.5mm; }
+    aside p { margin-bottom: 1mm; }
+    aside .skill { margin: 1.5mm 0 0.5mm; }
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      body { background: white; }
+      .resume { width: auto; margin: 0; padding: 0; }
+      aside { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      h2, h3, .job-title { break-after: avoid; }
+      li { break-inside: avoid; }
+    }
+    @media screen and (max-width: 800px) {
+      .resume { width: 100%; margin: 0; padding: 1rem; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<main class="resume">
+  <aside>
+    <h1>Roch D'Amour</h1>
+    <p class="role">DevOps | SRE | Platform Engineering</p>
+    <div class="contact">
+      <p>Montréal &amp; Eastern Townships, Québec</p>
+      <p><a href="mailto:roch.damour@gmail.com">roch.damour@gmail.com</a></p>
+      <p><a href="https://rochdamour.com/">rochdamour.com</a></p>
+    </div>
+
+    <h2>Skills</h2>
+    <p class="skill">Programming</p>
+    <p>Go, JavaScript, TypeScript, Python, Bash, Nix, Terraform, YAML templating</p>
+    <p class="skill">Cloud providers</p>
+    <p>AWS, GCP, Azure</p>
+    <p class="skill">Linux, OCI &amp; Kubernetes</p>
+    <p>Observability, rootless containers, SLA/SLO, networking, IAM, autoscaling, multi-cloud, continuous delivery, Helm, Kustomize</p>
+    <p class="skill">Security</p>
+    <p>SIEM, image scanning, secret management, least privilege, SOC 2, supply-chain and dependency management</p>
+
+    <h2>Interests</h2>
+    <p class="skill">Outdoors</p>
+    <p>Hiking, fishing, gardening</p>
+    <p class="skill">Art</p>
+    <p>Calligraphy, drawing</p>
+    <p class="skill">Piano</p>
+    <p>RCM Grade 2</p>
+
+    <h2>Projects</h2>
+    <p class="skill">Homelab</p>
+    <p>Hosting websites and tools at home on Kubernetes.</p>
+    <p class="skill"><a href="https://rochdamour.com/projects/slopify/">Slopify</a></p>
+    <p>Fully automated video editing with FFmpeg.</p>
+    <p class="skill"><a href="https://rochdamour.com/projects/technews-bot/">Technews Bot</a></p>
+    <p>Technology news aggregator with AI summaries for Discord.</p>
+    <p class="skill"><a href="https://rochdamour.com/projects/acac/">a_c_a_c</a></p>
+    <p>Twitch chatbot using Markov chains. More than 60 active channels.</p>
+    <p class="skill"><a href="https://rochdamour.com/projects/tuyauterie/">Tuyauterie</a></p>
+    <p>GitHub Actions workflows supporting my projects.</p>
+
+    <h2>Languages</h2>
+    <p>French: native<br />English: fluent<br />Spanish: basic</p>
+
+    <h2>Links</h2>
+    <p><a href="https://github.com/notarock">GitHub: notarock</a><br /><a href="https://www.linkedin.com/in/notarock/">LinkedIn: Roch D'Amour</a></p>
+  </aside>
+
+  <div class="experience">
+    <h2>Professional experience</h2>
+    <div class="job-title"><h3>Arctiq</h3><time>April 2023–present</time></div>
+    <p class="job-role">DevOps Consultant · Canada</p>
+    <ul>
+      <li>Led the migration of more than 500 repositories from Azure DevOps to GitHub Enterprise, including Enterprise Managed Users, SAML/SCIM integration, and GitHub Actions workflows.</li>
+      <li>Conducted SDLC maturity assessments with Arctiq's Modernization Toolkit to analyse delivery processes, identify gaps, and define modernization roadmaps.</li>
+      <li>Led large-scale migrations to Terraform Cloud, including backend standardization, CI/CD automation, and secure secrets management for enterprise teams.</li>
+      <li>Designed, delivered, and maintained internal and client workshops covering Infrastructure as Code with Terraform, GitHub Copilot, and modern software delivery practices.</li>
+    </ul>
+
+    <div class="job-title"><h3>Stingray Digital</h3><time>January 2022–April 2023</time></div>
+    <p class="job-role">Site Reliability Engineering Developer · Montréal, Canada</p>
+    <ul>
+      <li>Built Go CLI tools and pipeline plugins to standardize and simplify the CI/CD experience for developers.</li>
+      <li>Developed Kubernetes operators to automate cloud-resource management, including backups, service networking, and identity-provider integration.</li>
+      <li>Designed an application-criticality metric to automate repository classification by security requirements in support of SOC 2 controls.</li>
+      <li>Deployed a SIEM solution across AWS environments to strengthen monitoring, traceability, and security posture for SOC 2 compliance.</li>
+      <li>Established documented, product-oriented processes to improve self-service and developer autonomy.</li>
+    </ul>
+
+    <div class="job-title"><h3>Civalgo</h3><time>January 2020–December 2021</time></div>
+    <p class="job-role">DevOps Developer · Montréal, Canada</p>
+    <ul>
+      <li>Designed and developed production front-end and back-end features in TypeScript using the Shape-Up methodology.</li>
+      <li>Developed and optimized GitLab CI pipelines for web services, improving deployment reliability and speed.</li>
+      <li>Introduced automated tests, versioning practices, and automated deployments to improve the team's SDLC.</li>
+      <li>Deployed open-source monitoring with Prometheus and Grafana, reducing the mean time to detect outages by at least two hours.</li>
+    </ul>
+
+    <section class="education">
+      <h2>Education</h2>
+      <div class="job-title"><h3>École de technologie supérieure (ÉTS)</h3><time>2023</time></div>
+      <p>Bachelor's degree in Software Engineering · <a href="https://www.etsmtl.ca/">etsmtl.ca</a></p>
+      <div class="job-title"><h3>Cégep de Granby</h3><time>2017</time></div>
+      <p>Diploma of College Studies (DEC), Computer Science Technology · <a href="https://cegepgranby.ca/">cegepgranby.ca</a></p>
+    </section>
+
+    <h2>Other experience</h2>
+    <div class="job-title"><h3>Club Cédille</h3><time>2017–2021</time></div>
+    <p class="job-role">Captain · Montréal, Canada</p>
+    <ul>
+      <li>Established the club's DevOps practice by providing website development and hosting services to other student clubs.</li>
+      <li>Led the team to victory at the HackQC 2019 hackathon.</li>
+    </ul>
+    <p class="edition">English edition of the 2026 French résumé.</p>
+  </div>
+</main>
+</body>
+</html>
