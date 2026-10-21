@@ -1,24 +1,41 @@
-<!-- Open Graph Metadata -->
-<meta property="og:title" content="{{ .Title | safeHTML }}" />
-<meta property="og:description" content="{{ .Params.summary | safeHTML }}" />
-{{ if .Params.image }}
-<meta property="og:image" content="{{ .Params.image | absURL }}" />
-{{ end }}
-<meta property="og:url" content="{{ .Permalink }}" />
-<meta property="og:type" content="article" />
-<meta property="og:site_name" content="{{ .Site.Title | safeHTML }}" />
-
-<!-- Twitter Card Metadata -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{{ .Title | safeHTML }}" />
-<meta name="twitter:description" content="{{ .Params.summary | safeHTML }}" />
-{{ if .Params.image }}
-<meta name="twitter:image" content="{{ .Params.image | absURL }}" />
-{{ end }}
-
-<!-- Links and other stuff -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+{{ $title := printf "%s | %s" .Title .Site.Title }}
+{{ if .IsHome }}{{ $title = printf "%s | Software Developer in Montréal" .Site.Title }}{{ end }}
+{{ $description := .Description | default .Params.summary | default .Site.Params.description | plainify | htmlUnescape }}
+{{ if eq .Kind "term" }}{{ $description = printf "Projects tagged %s by %s: software, infrastructure, and experiments." .Title .Site.Title }}{{ end }}
+{{ if eq .Kind "taxonomy" }}{{ $description = printf "Browse %s's software and infrastructure projects by topic." .Site.Title }}{{ end }}
+{{ $defaultImage := ((resources.Get "homelab.jpeg").Crop "1120x2048 Left").Fill "1120x588 Bottom q85" }}
+{{ $image := $defaultImage.Permalink }}
+{{ $imageWidth := $defaultImage.Width }}
+{{ $imageHeight := $defaultImage.Height }}
+{{ $imageAlt := "Rack-mounted servers in Roch D'Amour's home lab" }}
+{{ $card := "summary_large_image" }}
+{{ with .Params.image }}
+  {{ $image = . | absURL }}
+  {{ $dimensions := imageConfig (printf "static%s" .) }}
+  {{ $imageWidth = $dimensions.Width }}
+  {{ $imageHeight = $dimensions.Height }}
+  {{ $imageAlt = printf "Project image for %s" $.Title }}
+  {{ if le $imageWidth $imageHeight }}{{ $card = "summary" }}{{ end }}
+{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:image" content="{{ $image }}" />
+<meta property="og:image:width" content="{{ $imageWidth }}" />
+<meta property="og:image:height" content="{{ $imageHeight }}" />
+<meta property="og:image:alt" content="{{ $imageAlt }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{{ .Site.Title }}" />
+<meta name="twitter:card" content="{{ $card }}" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $description }}" />
+<meta name="twitter:image" content="{{ $image }}" />
+<meta name="twitter:image:alt" content="{{ $imageAlt }}" />
 
 {{- /* Cache-busted CSS with fingerprinting */ -}}
 {{- with resources.Get "css/bootstrap.min.css" -}}
@@ -50,37 +67,15 @@
 />
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
 
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "{{ .Title | safeHTML }}",
-    "description": "{{ .Params.summary | default .Description | safeHTML }}",
-    {{ if .Params.image }}
-    "image": "{{ .Params.image | absURL }}",
-    {{ end }}
-    "author": {
-      "@type": "Person",
-      "name": "Roch D'Amour",
-      "url": "https://www.linkedin.com/in/notarock/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "{{ .Site.Title | safeHTML }}",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "{{ .Site.Params.logo | absURL }}"
-      }
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "{{ .Permalink }}"
-    },
-    "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-    "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}"
-  }
-</script>
-
-{{ $title := print .Site.Title " | " .Title }} {{ if .IsHome }}{{ $title =
-.Site.Title }}{{ end }}
-<title>{{ $title }}</title>
+{{ $type := "WebPage" }}
+{{ if .IsHome }}{{ $type = "WebSite" }}{{ else if eq .Layout "resume" }}{{ $type = "AboutPage" }}{{ else if or .IsSection (in (slice "taxonomy" "term") .Kind) }}{{ $type = "CollectionPage" }}{{ end }}
+{{ $person := dict "@type" "Person" "name" .Site.Title "url" ("resume/" | absURL) }}
+{{ $schema := dict "@context" "https://schema.org" "@type" $type "name" $title "description" $description "url" .Permalink "image" $image "inLanguage" .Site.Language.LanguageCode "author" $person }}
+{{ if eq $type "AboutPage" }}{{ $schema = merge $schema (dict "mainEntity" $person) }}{{ end }}
+{{ if and .IsPage (eq .Section "projects") }}
+  {{ $project := dict "@type" "SoftwareSourceCode" "name" .Title "description" $description "author" $person }}
+  {{ with .Params.repository }}{{ $project = merge $project (dict "codeRepository" .) }}{{ end }}
+  {{ if not .Date.IsZero }}{{ $project = merge $project (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+  {{ $schema = merge $schema (dict "mainEntity" $project) }}
+{{ end }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
