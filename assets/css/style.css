@@ -144,14 +144,17 @@ a:has(.project-card):hover { text-decoration: none; }
 
 .home-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: var(--space);
     padding-block: clamp(2.5rem, 7vw, 5rem);
 }
 .home-subtitle { font-size: 1.3rem; color: var(--text); margin-bottom: 1.5rem; }
 .home-copy { color: var(--muted); max-width: 48ch; }
-.home-portrait { width: 100%; max-width: 320px; height: auto; justify-self: end; border-radius: 6px; }
+.home-lab { margin: 0; }
+.home-lab img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.home-lab figcaption { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; }
+.home-lab figcaption strong { display: block; color: var(--text); font-weight: 500; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 .primary-link, .primary-link:visited { display: inline-block; background: var(--accent); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 4px; font-weight: 500; }
 .primary-link:hover { background: var(--text); color: var(--bg); text-decoration: none; }
@@ -185,7 +188,7 @@ footer h5 { color: var(--text); }
 
 @media (max-width: 767px) {
     .home-intro { grid-template-columns: 1fr; gap: 2rem; }
-    .home-portrait { width: 180px; justify-self: start; }
+    .home-lab img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 65%; }
     .featured-project { grid-template-columns: 1fr; gap: 1.5rem; }
     .project-preview { max-height: 240px; }
     #nav { justify-content: center; gap: 0; }

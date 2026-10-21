@@ -9,7 +9,24 @@
       <a href="mailto:roch.damour@gmail.com">Get in touch</a>
     </div>
   </div>
-  <img class="home-portrait" src="/notarock.png" alt="Roch D'Amour outdoors in the Québec countryside" width="460" height="460" />
+  {{ $rack := (resources.Get "homelab.jpeg").Crop "1120x2048 Left" }}
+  {{ $small := $rack.Fill "480x540 Bottom q85" }}
+  {{ $large := $rack.Fill "960x1080 Bottom q85" }}
+  <figure class="home-lab">
+    <img
+      src="{{ $large.RelPermalink }}"
+      srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
+      sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1120px) 50vw, 540px"
+      alt="Rack-mounted servers and storage in Roch's home lab"
+      width="960"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <figcaption>
+      <strong>This site runs here.</strong>
+    </figcaption>
+  </figure>
 </section>
 
 <section class="mini-padding home-work" aria-labelledby="selected-work">
