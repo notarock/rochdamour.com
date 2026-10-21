@@ -1,62 +1,29 @@
 {{ define "main" }}
-<div class="page-stage">
-  <div class="page-stage-content">
-    <div class="jumbotron page-intro">
-      <h1 class="title">Projects</h1>
-      <p class="lead">Tools I use, infrastructure I run, and experiments along the way.</p>
-    </div>
-
-    <div class="container mini-padding mb-4">
-      <div class="row d-flex gx-3">
-        {{ range .Paginator.Pages }}
-        <a
-          href="{{ .Permalink }}"
-          class="col-12 py-1"
-        >
-          <div class="row p-3 rounded mybg-clickable text-white project-card hover-border">
-            <div class="col-12 col-md-3 d-flex justify-content-center align-items-center">
-              <img
-                class="rounded img-fluid project-thumbnail"
-                src="{{ .Params.image }}"
-                alt="{{ .Title }}"
-                style="max-width: 100%; height: auto;"
-              />
-            </div>
-            <div class="col-12 col-md-7 d-flex flex-column justify-content-center mt-3 mt-md-0">
-              <h2 class="mb-2">{{ .Title }}</h2>
-              <p class="mb-2">{{ .Summary }}</p>
-              <p class="text-muted small mb-0">
-                <i class="me-1" data-feather="calendar" style="width: 14px; height: 14px;"></i>
-                {{ .PublishDate.Format "Jan 2, 2006" }}
-              </p>
-            </div>
-            <div class="col-12 col-md-2 d-flex flex-column justify-content-center mt-3 mt-md-0">
-              <ul class="text-muted list-unstyled">
-                {{ with .Params.tags }}
-                {{ range . }}
-                {{ $href := print (absURL "tags/") (urlize .) }}
-                <li class="d-flex align-items-center mb-2">
-                  <i class="m-1 p-1" data-feather="tag"></i>
-                  {{ . }}
-                </li>
-                {{ end }}
-                {{ end }}
-              </ul>
-            </div>
-          </div>
-        </a>
-        {{ end }}
-      </div>
-
-      <!-- Pagination links -->
-      <div class="pagination">
-        {{ if .Paginator.HasPrev }}
-        <a href="{{ .Paginator.Prev.URL }}">Previous</a>
-        {{ end }} {{ if .Paginator.HasNext }}
-        <a href="{{ .Paginator.Next.URL }}">Next</a>
-        {{ end }}
-      </div>
-    </div>
-  </div>
+<div class="jumbotron page-intro">
+  <h1>Projects</h1>
+  <p class="lead">Tools I use, infrastructure I run, and experiments along the way.</p>
 </div>
+
+<section class="mini-padding" aria-labelledby="selected-work">
+  <h2 id="selected-work">Selected work</h2>
+  {{ range (where .RegularPages "Params.featured" true).ByWeight }}
+    {{ partial "featured-project.html" . }}
+  {{ end }}
+</section>
+
+<section class="mini-padding experiments" aria-labelledby="more-projects">
+  <h2 id="more-projects">More projects &amp; experiments</h2>
+  <p class="text-muted">Smaller tools, side projects, and ideas I wanted to try.</p>
+  <div class="experiment-list">
+    {{ range (where .RegularPages "Params.featured" "ne" true).ByDate.Reverse }}
+    <a class="experiment" href="{{ .RelPermalink }}">
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Summary }}</p>
+      <ul class="project-tags" aria-label="Technologies and topics">
+        {{ range .Params.tags }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </a>
+    {{ end }}
+  </div>
+</section>
 {{ end }}

@@ -118,6 +118,28 @@ a:has(.project-card):hover { text-decoration: none; }
     line-height: 1.5;
 }
 
+.featured-project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+    align-items: center;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+.featured-project, .featured-project:visited, .experiment, .experiment:visited { color: var(--text); }
+.featured-project:hover, .experiment:hover { text-decoration: none; }
+.featured-project:hover h3, .experiment:hover h3 { color: var(--accent); }
+.project-preview { border: 1px solid var(--border); max-height: 300px; overflow: hidden; }
+.project-preview img { display: block; width: 100%; height: auto; }
+.project-artwork { border: 0; }
+.project-artwork img { width: 160px; height: 160px; object-fit: contain; margin: auto; border-radius: 8px; }
+.project-summary p, .experiment p { color: var(--muted); }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; list-style: none; padding: 0; color: var(--muted); font-size: 0.85rem; }
+.experiments { margin-top: 4rem; }
+.experiment { display: block; padding-block: 1.5rem; border-top: 1px solid var(--border); }
+.experiment h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.experiment p { max-width: 48rem; margin-bottom: 0.5rem; }
+
 .shortcodes-note, .shortcodes-emphasis {
     background: var(--surface);
     border-left: 2px solid var(--accent);
@@ -145,6 +167,8 @@ footer h5 { color: var(--text); }
 }
 
 @media (max-width: 767px) {
+    .featured-project { grid-template-columns: 1fr; gap: 1.5rem; }
+    .project-preview { max-height: 240px; }
     #nav { justify-content: center; gap: 0; }
     #nav > div { width: 100%; justify-content: center; }
     #nav .nav-link { padding: 0.5rem 0.75rem; }

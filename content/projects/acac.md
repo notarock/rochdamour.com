@@ -2,6 +2,8 @@
 title: 'a_c_a_c'
 date: 2026-02-01
 draft: false
+weight: 10
+featured: true
 summary: 'A lightweight Twitch chatbot that learns from chat messages and generates responses using Markov chains.'
 params:
   image: '/projects/acac/cover.jpg'

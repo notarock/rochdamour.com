@@ -2,10 +2,13 @@
 title: 'Tuyauterie'
 date: 2025-10-29
 draft: false
+weight: 20
+featured: true
 summary: 'A collection of reusable GitHub Actions workflows to streamline CI/CD pipelines.'
 params:
   repository: 'https://github.com/notarock/tuyauterie'
   image: '/projects/tuyauterie/water-pipe.jpg'
+  preview_image: '/projects/tuyauterie/graph.png'
 tags:
   - DevOps
   - CI/CD
@@ -82,4 +85,3 @@ This approach keeps my CI/CD logic DRY (Don't Repeat Yourself) and makes it much
 easier to maintain and improve my workflows over time. When I optimize a
 workflow in Tuyauterie, all my projects benefit from the improvement
 automatically.
-

@@ -1,0 +1,12 @@
+<a class="featured-project" href="{{ .RelPermalink }}">
+  <div class="project-summary">
+    <h3>{{ .Title }}</h3>
+    <p>{{ .Summary }}</p>
+    <ul class="project-tags" aria-label="Technologies and topics">
+      {{ range .Params.tags }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </div>
+  <div class="project-preview{{ if not .Params.preview_image }} project-artwork{{ end }}">
+    <img src="{{ .Params.preview_image | default .Params.image }}" alt="" loading="lazy" />
+  </div>
+</a>
