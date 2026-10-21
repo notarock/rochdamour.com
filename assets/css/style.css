@@ -89,6 +89,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 }
 .jumbotron .lead { max-width: 45rem; margin: 1rem 0; color: var(--muted); }
 .jumbotron > .d-flex { flex-wrap: wrap; gap: 0.5rem; }
+.project-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: 0.9rem; }
+.project-meta-row svg { width: 20px; height: 20px; }
 
 .hover-border {
     border: 1px solid var(--border);

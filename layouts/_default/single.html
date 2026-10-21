@@ -19,7 +19,7 @@
   {{ end }}
 
   <p class="lead">{{ .Summary}}</p>
-  <p class="lead">{{ partial "metadata.html" . }}</p>
+  {{ partial "metadata.html" . }}
   {{ with .Params.slop }}<p><span class="ai-badge">AI-assisted development · {{ . }}%</span></p>{{ end }}
 </div>
 
