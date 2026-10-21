@@ -16,7 +16,7 @@
     <img
       src="{{ $large.RelPermalink }}"
       srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
-      sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1120px) 50vw, 540px"
+      sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1120px) 44vw, 445px"
       alt="Rack-mounted servers and storage in Roch's home lab"
       width="960"
       height="1080"
@@ -30,10 +30,22 @@
 </section>
 
 <section class="mini-padding home-work" aria-labelledby="selected-work">
-  <h2 id="selected-work">Selected work</h2>
-  {{ range (where (where .Site.RegularPages "Section" "projects") "Params.featured" true).ByWeight }}
-    {{ partial "featured-project.html" . }}
-  {{ end }}
-  <p class="all-projects"><a href="{{ "projects/" | relURL }}">See all projects</a></p>
+  <div class="home-work-heading">
+    <h2 id="selected-work">Selected work</h2>
+    <a href="{{ "projects/" | relURL }}">See all projects</a>
+  </div>
+  <ul class="home-projects" role="list">
+    {{ range (where (where .Site.RegularPages "Section" "projects") "Params.featured" true).ByWeight }}
+    <li>
+      <a class="home-project" href="{{ .RelPermalink }}" aria-labelledby="home-project-{{ .File.ContentBaseName }}">
+        <img src="{{ .Params.image }}" alt="" width="48" height="48" loading="lazy" />
+        <div>
+          <h3 id="home-project-{{ .File.ContentBaseName }}">{{ .Title }}</h3>
+          <p>{{ .Summary }}</p>
+        </div>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
 </section>
 {{ end }}
