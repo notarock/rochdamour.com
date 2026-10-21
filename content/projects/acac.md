@@ -14,6 +14,23 @@ tags:
   - Chatbot
 ---
 
+## Project overview
+
+Problem
+: I wanted a Twitch bot that could pick up a channel's vocabulary and generate funny word salads.
+
+My role
+: I created the Go bot and host an instance for channels that request it.
+
+Status
+: A hosted instance is available, with source code and release binaries for running your own.
+
+Key decision
+: Use Markov chains for generation and plaintext files for chat history, without a database.
+
+Result
+: A working bot with per-channel reply frequency, ignored-bot lists, and filters for generated messages. It runs from a binary or Docker.
+
 ## The Idea
 
 If you've ever spent time watching Twitch streams, you've probably seen chatbots that seem to randomly generate messages based on what people are saying. Bots like BinyotBot and a_n_i_v who say silly things, send random emotes and just... say funny word salads.

@@ -14,6 +14,23 @@ tags:
   - GitHub Actions
 ---
 
+## Project overview
+
+Problem
+: Copies of the same CI/CD workflows drifted between my repositories and needed the same fixes in several places.
+
+My role
+: I built and maintain the reusable GitHub Actions workflows for my personal projects.
+
+Status
+: In use across my repositories, with the reusable workflows published on GitHub.
+
+Key decision
+: Read each repository's configuration through one reusable entrypoint, keeping shared build and deployment logic in one place.
+
+Result
+: Projects can select language builds, Docker publishing, and GitOps updates without copying the full pipeline. Improvements to a shared workflow can be reused by its callers.
+
 ## The Idea
 
 As I built more projects and maintained multiple repositories, I found myself
