@@ -251,7 +251,7 @@ a:has(.project-card):hover { text-decoration: none; }
 .about-details li + li { margin-top: 0.5rem; }
 
 .page-wrapper > footer { margin-top: 3rem; border-top: 1px solid var(--border); padding: 1.75rem var(--space) 1.25rem; }
-.footer-socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1.5rem; }
+.footer-socials { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-bottom: 1.5rem; }
 .footer-socials a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
 .footer-socials a:hover { color: var(--text); }
 .footer-colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1.5rem; color: var(--muted); font-size: 0.85rem; }
