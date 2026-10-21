@@ -1,51 +1,14 @@
-<div class="mybg-dark rounded">
-  <div class="row mx-0 pt-4">
-    <!-- About Section -->
-    <div class="col-md-4">
-      <h5>About Me</h5>
-      <p class="text-muted">
-        Software developer in Montréal, working on infrastructure, automation,
-        and reliability. Off the clock: personal projects, a homelab, and piano.
-      </p>
-    </div>
-
-    <!-- Contact Section -->
-    <div class="col-md-4">
-      <h5>Contact Info</h5>
-      <ul class="list-unstyled text-muted">
-        <li class="d-flex align-items-center">
-          <i data-feather="map-pin" class="p-1"></i>Montréal, Quebec (Canada)
-        </li>
-        <li class="d-flex align-items-center">
-          <i data-feather="mail" class="p-1"></i><a href="mailto:roch.damour@gmail.com">roch.damour@gmail.com</a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Social Media Section -->
-    <div class="col-md-4">
-      <h5>Socials</h5>
-      <ul class="list-unstyled text-muted">
-        <a href="https://github.com/notarock">
-          <li class="d-flex align-items-center">
-            <i class="p-1" data-feather="github"></i>GitHub
-          </li>
-        </a>
-        <a href="https://www.linkedin.com/in/notarock/">
-          <li class="d-flex align-items-center">
-            <i class="p-1" data-feather="linkedin"></i>LinkedIn
-          </li>
-        </a>
-      </ul>
-    </div>
+<div class="footer-contact">
+  <div>
+    <p class="footer-prompt">Questions about a project?</p>
+    <a class="footer-email" href="mailto:roch.damour@gmail.com">roch.damour@gmail.com</a>
   </div>
-
-  <!-- Copyright Section -->
-  <div class="row mt-4 mx-0">
-    <div class="col text-center">
-      <p class="text-muted pt-1">
-        &copy; {{ now.Format "2006"}} Roch D'Amour · notarock
-      </p>
-    </div>
-  </div>
+  <nav class="footer-socials" aria-label="Social profiles">
+    <a href="https://github.com/notarock">GitHub</a>
+    <a href="https://www.linkedin.com/in/notarock/">LinkedIn</a>
+  </nav>
+</div>
+<div class="footer-colophon">
+  <p>&copy; {{ now.Format "2006" }} Roch D'Amour</p>
+  <p>Built by me. Hosted at home.</p>
 </div>

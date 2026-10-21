@@ -250,11 +250,15 @@ a:has(.project-card):hover { text-decoration: none; }
 .about-languages dd { color: var(--muted); margin: 0; }
 .about-details li + li { margin-top: 0.5rem; }
 
-footer { margin-top: 3rem; border-top: 1px solid var(--border); padding: 1rem var(--space) 0 !important; }
-footer .mybg-dark { background: transparent; }
-footer .col-md-4 { padding-inline: 0 1.5rem; }
-footer p, footer li { font-size: 0.9rem; }
-footer h5 { color: var(--text); }
+.page-wrapper > footer { margin-top: 3rem; border-top: 1px solid var(--border); padding: 1.75rem var(--space) 1.25rem; }
+.footer-contact { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2rem; margin-bottom: 1.5rem; }
+.footer-prompt { margin: 0 0 0.25rem; }
+.footer-email { text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.footer-socials a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+.footer-socials a:hover { color: var(--text); }
+.footer-colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1.5rem; color: var(--muted); font-size: 0.85rem; }
+.footer-colophon p { margin: 0; }
 
 @media (min-width: 992px) {
     .image-large { width: 70%; }
@@ -274,7 +278,6 @@ footer h5 { color: var(--text); }
     .about-portrait { width: 180px; }
     .about-details { grid-template-columns: 1fr; }
     .project-card .project-thumbnail { max-height: 180px; width: auto; object-fit: contain; }
-    footer .col-md-4 { padding-right: 0; margin-bottom: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
