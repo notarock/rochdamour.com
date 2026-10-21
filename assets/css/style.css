@@ -206,12 +206,23 @@ a:has(.project-card):hover { text-decoration: none; }
     box-sizing: border-box;
 }
 .shortcodes-note { font-style: italic; }
-.profile-picture { border-radius: 50%; border: 3px solid var(--border); width: 10rem; height: 10rem; object-fit: cover; display: inline-block; }
 .emphasised-emoji { background: var(--surface); border-radius: 50%; border: 1px solid var(--border); padding: 1.5rem; display: inline-flex; align-items: center; justify-content: center; width: 7rem; height: 7rem; }
-.about-content > .d-flex { margin-bottom: 1.5rem; }
-.about-copy { background: var(--surface); border: 1px solid var(--border); }
-.page-stage { position: relative; overflow: hidden; }
-.page-stage-content { position: relative; }
+
+.about-page { max-width: calc(70ch + 2 * var(--space)); margin-inline: auto; padding: clamp(2rem, 5vw, 3.5rem) var(--space) 0; font-size: 1.0625rem; line-height: 1.8; }
+.about-intro { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 2rem; align-items: center; margin-block: 2rem 3rem; }
+.about-intro p { margin: 0; }
+.about-portrait { display: block; width: 200px; height: auto; border-radius: 6px; }
+.about-biography h2 { font-size: 1.75rem; margin-block: 2.5rem 1rem; }
+.about-biography > :first-child { margin-top: 0; }
+.about-biography p { margin-bottom: 1.25rem; }
+.about-page a { text-decoration: underline; text-underline-offset: 0.2em; }
+.about-details { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2.5rem; }
+.about-details h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.about-languages { max-width: 240px; }
+.about-languages > div { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+.about-languages dt { font-weight: 400; }
+.about-languages dd { color: var(--muted); margin: 0; }
+.about-details li + li { margin-top: 0.5rem; }
 
 footer { margin-top: 3rem; border-top: 1px solid var(--border); padding: 1rem var(--space) 0 !important; }
 footer .mybg-dark { background: transparent; }
@@ -232,9 +243,9 @@ footer h5 { color: var(--text); }
     #nav > div { width: 100%; justify-content: center; }
     #nav .nav-link { padding: 0.5rem 0.75rem; }
     #nav .wordmark { padding: 0; }
-    .about-content > .d-flex { flex-direction: column; }
-    .about-content > .d-flex > img { order: -1; }
-    .about-content > .d-flex > span { width: 100%; }
+    .about-intro { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .about-portrait { width: 180px; }
+    .about-details { grid-template-columns: 1fr; }
     .project-card .project-thumbnail { max-height: 180px; width: auto; object-fit: contain; }
     footer .col-md-4 { padding-right: 0; margin-bottom: 1rem; }
 }

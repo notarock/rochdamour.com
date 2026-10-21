@@ -1,57 +1,30 @@
 {{ define "main" }}
-
-<div class="page-stage">
-  <div class="page-stage-content">
-    <div class="jumbotron page-intro">
-      <h1 class="title">About Me</h1>
-    </div>
-
-    <div class="about-content container mini-padding">
-      <div class="d-flex align-items-center gap-3 ">
-        <img src="/notarock.png" alt="notarock profile" class="profile-picture m-4">
-        <span class="p-3 rounded about-copy">I'm Roch D'Amour, also known as <a href="https://github.com/notarock">notarock</a>. I'm a software developer based in Montréal, Québec, with a bachelor's degree in software engineering.</span>
-      </div>
-
-      <div class="d-flex align-items-center gap-3 ">
-        <span class="p-3 rounded about-copy">I work in site reliability engineering (SRE), focusing on cloud infrastructure, automation, reliability, and security.</span>
-        <img src="/icons/cloud-sun.svg" class="m-4" style="width: 7rem; height: 7rem;" alt="sun icon">
-      </div>
-
-      <div class="d-flex align-items-center gap-3 ">
-        <img src="/icons/moon.svg" class="m-4" style="width: 7rem; height: 7rem;" alt="moon icon">
-        <span class="p-3 rounded about-copy">After hours, I build personal projects, contribute to open source, and explore new technologies. I run a server rack at home to host my projects and experiment with the tools and practices behind them.</span>
-      </div>
-
-      <div class="d-flex align-items-center gap-3 ">
-        <span class="p-3 rounded about-copy">Outside software, I play piano and listen to all kinds of music.</span>
-        <img src="/icons/piano.svg" class="m-4" style="width: 7rem; height: 7rem;" alt="piano icon">
-      </div>
-
-      <div class="d-flex align-items-center gap-3 ">
-        <img src="/icons/quebec.svg" class="m-4" style="width: 7rem; height: 7rem;" alt="Quebec flag icon">
-        <span class="p-3 rounded about-copy">French is my native language. I'm fluent in English and have a basic understanding of Spanish.</span>
-      </div>
-
-      <div class="row d-flex justify-content-center align-items-center" style="gap: 1rem;">
-        <a
-          href="/files/Roch_Damour-CV-fr-2026.pdf"
-          class="col-md-3 col-sm-5 p-3 rounded mybg-clickable text-white hover-border d-flex align-items-center justify-content-center"
-          style="max-width: 250px; min-height: 60px;"
-        >
-          <h5 class="m-0">Resume (fr)</h5>
-        </a>
-
-        <a
-          href="/files/Roch_Damour-CV-en-2024.pdf"
-          class="col-md-3 col-sm-5 p-3 rounded mybg-clickable text-white hover-border d-flex align-items-center justify-content-center"
-          style="max-width: 250px; min-height: 60px;"
-        >
-          <h5 class="m-0">Resume (en)</h5>
-        </a>
-      </div>
-    </div>
-
-    <br /><br />
+<article class="about-page">
+  <h1>{{ .Title }}</h1>
+  <div class="about-intro">
+    <div>{{ .Params.introduction | markdownify }}</div>
+    <img src="/notarock.png" alt="Roch D'Amour outdoors in the Québec countryside" width="460" height="460" class="about-portrait" decoding="async" />
   </div>
-</div>
+
+  <div class="about-biography">{{ .Content }}</div>
+
+  <div class="about-details">
+    <section aria-labelledby="about-languages">
+      <h2 id="about-languages">Languages</h2>
+      <dl class="about-languages">
+        {{ range .Params.languages }}
+        <div><dt>{{ .name }}</dt><dd>{{ .level }}</dd></div>
+        {{ end }}
+      </dl>
+    </section>
+    <section aria-labelledby="about-resume">
+      <h2 id="about-resume">Résumé</h2>
+      <ul class="list-unstyled">
+        {{ range .Params.resumes }}
+        <li><a href="{{ .url | relURL }}" type="application/pdf">{{ .language }} (PDF)</a></li>
+        {{ end }}
+      </ul>
+    </section>
+  </div>
+</article>
 {{ end }}
