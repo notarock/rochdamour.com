@@ -1,32 +1,35 @@
 {{ define "main" }}
 
-<div class="jumbotron page-intro">
-  {{ if eq .Section "projects" }}<p><a href="{{ "projects/" | relURL }}">← Back to portfolio</a></p>{{ end }}
-  <h1 class="title">{{ .Title }}</h1>
+<article class="project-article">
+<header class="article-header page-intro">
+  <div class="article-heading">
+    {{ with .Params.image }}<img src="{{ . }}" alt="" width="64" height="64" decoding="async" />{{ end }}
+    <h1>{{ .Title }}</h1>
+  </div>
+  <p class="lead">{{ .Summary }}</p>
   {{ if or .Params.repository .Params.live }}
-  <div class="d-flex align-items-center">
+  <div class="article-actions">
     {{ if .Params.repository }}
-    <a class="m-1 btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.repository }}">
+    <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.repository }}">
       <i class="mr-1" data-feather="github"></i> View Repository
     </a>
     {{ end }}
     {{ if .Params.live }}
-    <a class="m-1 btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.live }}">
+    <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.live }}">
       <i class="mr-1" data-feather="globe"></i> Visit Instance
     </a>
     {{ end }}
   </div>
   {{ end }}
 
-  <p class="lead">{{ .Summary}}</p>
   {{ partial "metadata.html" . }}
   {{ with .Params.slop }}<p><span class="ai-badge">AI-assisted development · {{ . }}%</span></p>{{ end }}
-</div>
-
-{{ if .Params.image }}
-<div class="row d-flex justify-content-center mx-auto">
-  <img class="rounded img-fluid project-image" src="{{ .Params.image }}" />
-</div>
+</header>
+<div class="article-body">{{ .Content }}</div>
+{{ if eq .Section "projects" }}
+<nav class="article-return" aria-label="Project navigation">
+  <a href="{{ "projects/" | relURL }}">← Back to portfolio</a>
+</nav>
 {{ end }}
-<div class="m-2 mini-padding mb-4">{{ .Content }}</div>
+</article>
 {{ end }}

@@ -19,5 +19,5 @@ weight = 50
 
 [markup]
   [markup.highlight]
-    style = "fruity"  # You can set different styles here (e.g., github, dracula, etc.)
-    lineNos = true     # Whether to show line numbers
+    noClasses = false
+    lineNos = false

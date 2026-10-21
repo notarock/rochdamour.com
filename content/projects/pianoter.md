@@ -27,13 +27,13 @@ So I built Pianoter: a web application specifically designed around the lifecycl
 
 The core concept is built around **piece statuses**. Every piece in your library lives in one of a few states: it might be sitting on your wishlist, actively being learned, polished and ready to perform, or shelved for later. Moving a piece through these states is how you track progress over time.
 
-{{< center-image src="/projects/pianoter/screenshot-3.png" alt="Pianoter dashboard showing repertoire overview and revisit reminders" >}}
+{{< center-image src="/projects/pianoter/screenshot-3.png" alt="Pianoter repertoire list showing pieces and their statuses" caption="The repertoire view keeps each piece and its current status together." >}}
 
 Beyond statuses, pieces also have **learning stages**, from playing hands separately all the way to performance-ready. This distinction matters because a piece can be "active" but still in early hands-separate territory, and that context is useful when you come back to it after a break.
 
 The dashboard ties everything together. At a glance, you can see how many pieces you're currently working on and, more usefully, a set of "to revisit" tables: pieces you haven't touched in 7, 14, 30, or 60 days. It's a gentle nudge to go back to something before muscle memory fully evaporates.
 
-{{< center-image src="/projects/pianoter/cover.png" alt="Pianoter dashboard showing repertoire overview and revisit reminders" >}}
+{{< center-image src="/projects/pianoter/cover.png" alt="Pianoter dashboard showing repertoire overview and revisit reminders" caption="The dashboard highlights pieces that are due for another practice session." >}}
 
 
 ## Tracking Practice Sessions
@@ -42,7 +42,7 @@ Each piece has a practice log where you can record sessions with notes and a sel
 
 It's a small thing, but having a record of the journey from "stumbling through hands separate" to "this actually sounds decent" is genuinely motivating.
 
-{{< center-image src="/projects/pianoter/screenshot-2.png" alt="Pianoter piece detail view showing learning stages and practice log" >}}
+{{< center-image src="/projects/pianoter/screenshot-2.png" alt="Pianoter piece detail view showing learning stages and practice log" caption="Each piece has its own learning stages and practice history." >}}
 
 ## The Stack
 

@@ -1,3 +1,7 @@
-    <div class="d-flex justify-content-center align-items-center py-2">
-        <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" class="img-fluid {{ .Get "class" }}">
-    </div>
+{{ $image := imageConfig (printf "static%s" (.Get "src")) }}
+<figure class="article-figure{{ if .Get "wide" }} article-figure-wide{{ end }}">
+  <a href="{{ .Get "src" }}" aria-label="Open full-size image: {{ .Get "alt" }}">
+    <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" class="{{ .Get "class" }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" />
+  </a>
+  {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

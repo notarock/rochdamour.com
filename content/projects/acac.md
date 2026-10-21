@@ -14,18 +14,6 @@ tags:
   - Chatbot
 ---
 
-{{< note >}}
-I'm currently hosting an instance of the bot and can add channels upon request! If you want a_c_a_c to join your Twitch chat, you can open a hosting request issue on the GitHub repository.
-
-If you're here by mistake, simply follow the link on the title of this page above to access the GitHub repo and open a hosting request!
-{{< /note >}}
-
-## Community
-
-A public Discord server for a_c_a_c is now live! Join us for hosting requests, sharing funny generated messages, and discussing out of pocket messages.
-
-### [Join the Discord server](https://discord.gg/YjNAs9k9b8)
-
 ## The Idea
 
 If you've ever spent time watching Twitch streams, you've probably seen chatbots that seem to randomly generate messages based on what people are saying. Bots like BinyotBot and a_n_i_v who say silly things, send random emotes and just... say funny word salads.
@@ -59,7 +47,7 @@ There's also a global list of bot usernames that are ignored across all channels
 
 The real magic happens when the bot generates something unexpectedly coherent or hilarious. Because Markov chains work by probabilistically choosing the next word based on what it has seen before, the results can range from completely nonsensical to surprisingly... "insightful".
 
-{{< center-image src="/projects/acac/acac_example.png" alt="Example of a_c_a_c generating messages in Twitch chat"  >}}
+{{< center-image src="/projects/acac/acac_example.png" alt="Example of a_c_a_c generating a message in Twitch chat" caption="An example of the bot responding in Twitch chat." >}}
 
 Sometimes it mirrors the vibe of the chat perfectly, other times it creates bizarre combinations that make everyone laugh.
 
@@ -68,3 +56,11 @@ Sometimes it mirrors the vibe of the chat perfectly, other times it creates biza
 Building `a_c_a_c` was a fun dive into natural language processing (in a very loose sense of the term) and Twitch (irc) bot development. It's rewarding to see the bot learn and adapt to different chat cultures, and the occasional gems it produces make it all worthwhile.
 
 If you're interested in running your own instance or just want to explore how it works, check out the [GitHub repository](https://github.com/notarock/a_c_a_c). And if you want to see it in action, feel free to request it for your channel!
+
+## Hosting and Community
+
+I'm hosting an instance of the bot and can add channels upon request. To have
+`a_c_a_c` join your Twitch chat, [open a hosting request on GitHub](https://github.com/notarock/a_c_a_c/issues/new).
+
+You can also [join the Discord server](https://discord.gg/YjNAs9k9b8) for hosting
+requests and to share funny generated messages.

@@ -74,12 +74,12 @@ jobs:
 
 Based on the configuration, Tuyauterie orchestrates multiple jobs:
 
-{{< center-image src="/projects/tuyauterie/graph.png" alt="Workflow execution graph showing job dependencies"  >}}
+{{< center-image src="/projects/tuyauterie/graph.png" alt="Workflow execution graph showing job dependencies" caption="The workflow branches into build jobs before continuing to release and deployment. Open the image to inspect the full graph." wide=true >}}
 
 The workflow provides clear feedback through GitHub Actions job summaries,
 showing exactly what was built, tested, and deployed:
 
-{{< center-image src="/projects/tuyauterie/job-summary.png" alt="Job summary showing build and deployment details"  >}}
+{{< center-image src="/projects/tuyauterie/job-summary.png" alt="Job summary showing build and deployment details" caption="GitHub Actions job summaries show the build and deployment results." >}}
 
 This approach keeps my CI/CD logic DRY (Don't Repeat Yourself) and makes it much
 easier to maintain and improve my workflows over time. When I optimize a
