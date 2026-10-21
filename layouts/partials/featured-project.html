@@ -16,6 +16,19 @@
     </ol>
     <p class="workflow-caption">Language and Docker builds, with configured release rules and optional GitOps updates.</p>
   </figure>
+  {{ else if eq .File.ContentBaseName "acac" }}
+  <figure class="markov-preview">
+    <figcaption class="markov-identity">
+      <img src="{{ .Params.image }}" alt="" width="48" height="48" loading="lazy" />
+      <span>Chat in. Word salad out.</span>
+    </figcaption>
+    <ol class="markov-stages" role="list">
+      <li><strong>Read</strong><span>Chat messages</span></li>
+      <li><strong>Learn</strong><span>Word sequences</span></li>
+      <li><strong>Reply</strong><span>A new message</span></li>
+    </ol>
+    <p class="markov-caption">Reply frequency and ignored bots are set per channel.</p>
+  </figure>
   {{ else }}
   <div class="project-preview{{ if not .Params.preview_image }} project-artwork{{ end }}">
     <img src="{{ .Params.preview_image | default .Params.image }}" alt="" loading="lazy" />

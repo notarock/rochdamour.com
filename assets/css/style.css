@@ -136,10 +136,16 @@ a:has(.project-card):hover { text-decoration: none; }
 .project-artwork img { width: 160px; height: 160px; object-fit: contain; margin: auto; border-radius: 8px; }
 .workflow-preview { margin: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
 .workflow-preview code { color: var(--accent); font-size: 0.9rem; }
-.workflow-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 1rem 0; padding: 0; }
+.workflow-stages, .markov-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; list-style: none; margin: 1rem 0; padding: 0; }
 .workflow-stages li { position: relative; font-size: 0.95rem; }
 .workflow-stages li + li::before { content: "→"; position: absolute; left: -1.25rem; color: var(--muted); }
-.workflow-caption { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin: 0; }
+.workflow-caption, .markov-caption { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin: 0; }
+.markov-preview { margin: 0; }
+.markov-identity { display: flex; align-items: center; gap: 0.75rem; font-size: 1.1rem; }
+.markov-identity img { border-radius: 4px; }
+.markov-stages li { min-width: 0; }
+.markov-stages strong { display: block; font-size: 0.95rem; font-weight: 500; }
+.markov-stages span { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
 .project-summary p, .experiment p { color: var(--muted); }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; list-style: none; padding: 0; color: var(--muted); font-size: 0.85rem; }
 .experiments { margin-top: 4rem; }
