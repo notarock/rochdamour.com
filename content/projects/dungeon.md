@@ -30,9 +30,9 @@ implement the mechanics of procedural map generation.
 Here’s a quick demo showing that the game is fully functional, even if
 minimalistic:
 
-{{< center-image src="/projects/dungeon/gameplay.gif" alt="Moving '@' character within a randomly generat text-based map"  >}}
+{{< center-image src="/projects/dungeon/gameplay.gif" alt="A player, shown as @, moving through a procedurally generated dungeon" caption="Gameplay recording. Open the image to view it at full size." >}}
 
-# Level Generation
+## Level Generation
 
 When a new map is generated, it begins as a blank canvas of tiles. In Dungeon, a
 tile can represent a wall, a floor, or the player. To ensure the game remains
@@ -43,7 +43,7 @@ The number of rooms generated in a canvas depends on two factors: seeded
 randomness and the current difficulty level. Additionally, there’s a hard cap on
 the partitioning depth to prevent overly complex levels.
 
-## Placing rooms using Binary Space Partitionning
+### Placing rooms using binary space partitioning
 
 When a new canvas is generated, it starts completely filled with walls. The
 first step in map generation is determining where to place rooms and how large
@@ -56,9 +56,8 @@ From [the BDP article on Wikipedia](https://en.wikipedia.org/wiki/Binary_space_p
 {{< emphasis >}}
 Binary space partitioning is a generic process of recursively dividing a scene into two until the partitioning satisfies one or more requirements.
 </br>
-<div class="d-flex justify-content-center align-items-center py-2"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/2D_Binary_Index.svg/1920px-2D_Binary_Index.svg.png" alt="BSP" style="width: 35%">
+<div class="d-flex justify-content-center align-items-center py-2"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/2D_Binary_Index.svg/1920px-2D_Binary_Index.svg.png" alt="A rectangle recursively divided into smaller regions using binary space partitioning" style="width: 35%">
 </div>
-<img src= >
 
 {{< /emphasis >}}
 
@@ -77,4 +76,3 @@ itself.
 Here's the final product:
 
 {{< center-image src="/projects/dungeon/full-map.png" alt="Fully generated map"  >}}
-

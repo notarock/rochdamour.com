@@ -11,12 +11,12 @@
   <div class="article-actions">
     {{ if .Params.repository }}
     <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.repository }}">
-      <i class="mr-1" data-feather="github"></i> View Repository
+      <i class="mr-1" data-feather="github" aria-hidden="true"></i> View Repository
     </a>
     {{ end }}
     {{ if .Params.live }}
     <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.live }}">
-      <i class="mr-1" data-feather="globe"></i> Visit Instance
+      <i class="mr-1" data-feather="globe" aria-hidden="true"></i> Visit Instance
     </a>
     {{ end }}
   </div>

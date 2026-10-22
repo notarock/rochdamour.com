@@ -56,7 +56,7 @@ h5 { font-size: 1rem; font-weight: 500; }
 
 a, a:visited { color: var(--accent); text-decoration: none; }
 a:hover, a:active { color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+a:focus-visible, summary:focus-visible, audio:focus-visible, pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
 .skip-link {
     position: fixed;
@@ -231,6 +231,9 @@ a:has(.project-card):hover { text-decoration: none; }
 .article-figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 4px; }
 .article-figure > a { display: block; width: fit-content; max-width: 100%; margin-inline: auto; cursor: zoom-in; }
 .article-figure figcaption { max-width: 70ch; margin: 0.75rem auto 0; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.article-recording { border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-block: 2rem; }
+.article-recording summary { color: var(--accent); cursor: pointer; }
+.article-recording .article-figure { margin: 1rem 0 0; }
 
 .shortcodes-note, .shortcodes-emphasis {
     background: var(--surface);

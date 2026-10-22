@@ -12,7 +12,7 @@ tags:
   - Chatbot
 ---
 
-# The Idea
+## The Idea
 
 Lately, I’ve been feeling nostalgic for the good old days of RSS feeds. You
 would subscribe to a feed, and all your favorite articles and news would
@@ -45,5 +45,4 @@ time I check Discord, there’s usually a handful of interesting reads waiting f
 me.
 
 {{< center-image src="/projects/technews-bot/example.png" alt="Technews Bot posted 3 articles to a discord channel"  >}}
-
 

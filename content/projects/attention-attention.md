@@ -46,12 +46,12 @@ ___
 
 #### 1:45 am
 
-{{< audio "https://github.com/starcraft66/attention-attention/raw/refs/heads/master/attention_attention/media/attention-attention.mp3" >}}
+{{< audio "https://github.com/starcraft66/attention-attention/raw/refs/heads/master/attention_attention/media/attention-attention.mp3" "Original campus announcement" >}}
 
 ___
 
 #### 2:00 am
 
-{{< audio "https://github.com/starcraft66/attention-attention/raw/refs/heads/master/attention_attention/media/attention-attention-2.mp3" >}}
+{{< audio "https://github.com/starcraft66/attention-attention/raw/refs/heads/master/attention_attention/media/attention-attention-2.mp3" "Recreated campus announcement with OIIA" >}}
 
 ___
