@@ -27,7 +27,7 @@ automation, reliability, and security.
 
 ## A rack at home
 
-I run a server rack at home to host my projects—including this website—and to
+I run a [server rack at home](/projects/homelab/) to host my projects—including this website—and to
 experiment with new tools and practices. After hours, I build personal projects,
 contribute to open source, and explore new technologies.
 

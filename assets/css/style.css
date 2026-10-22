@@ -175,6 +175,7 @@ a:has(.project-card):hover { text-decoration: none; }
 .home-lab img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 65%; border-radius: 6px; }
 .home-lab figcaption { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; }
 .home-lab figcaption strong { display: block; color: var(--text); font-weight: 500; }
+.home-lab figcaption a { text-decoration: underline; text-underline-offset: 0.2em; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 .primary-link, .primary-link:visited { display: inline-block; background: var(--accent); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 4px; font-weight: 500; }
 .primary-link:hover { background: var(--text); color: var(--bg); text-decoration: none; }
@@ -234,6 +235,11 @@ a:has(.project-card):hover { text-decoration: none; }
 .article-recording { border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-block: 2rem; }
 .article-recording summary { color: var(--accent); cursor: pointer; }
 .article-recording .article-figure { margin: 1rem 0 0; }
+.homelab-flow { margin: 0; }
+.homelab-flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 1rem 0 0; gap: 1rem; }
+.homelab-flow li + li { margin-top: 0; }
+.homelab-flow strong { display: block; font-weight: 500; }
+.homelab-flow span { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
 
 .shortcodes-note, .shortcodes-emphasis {
     background: var(--surface);
@@ -268,12 +274,14 @@ a:has(.project-card):hover { text-decoration: none; }
 .footer-socials a:hover { color: var(--text); }
 .footer-colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1.5rem; color: var(--muted); font-size: 0.85rem; }
 .footer-colophon p { margin: 0; }
+.footer-colophon a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 
 @media (min-width: 992px) {
     .image-large { width: 70%; }
 }
 
 @media (max-width: 767px) {
+    .homelab-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .topic-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .article-body dl { grid-template-columns: 1fr; gap: 0.25rem; }
     .article-body dd { margin-bottom: 1rem; }

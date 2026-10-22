@@ -1,9 +1,16 @@
-{{ $image := imageConfig (printf "static%s" (.Get "src")) }}
+{{ $src := .Get "src" }}
+{{ $image := dict }}
+{{ if hasPrefix $src "/" }}
+  {{ $image = imageConfig (printf "static%s" $src) }}
+{{ else }}
+  {{ $image = (resources.Get $src).Resize "1120x q85" }}
+  {{ $src = $image.RelPermalink }}
+{{ end }}
 {{ $animated := eq (lower (path.Ext (.Get "src"))) ".gif" }}
 {{ if $animated }}<details class="article-recording"><summary>Show animated recording</summary>{{ end }}
 <figure class="article-figure{{ if .Get "wide" }} article-figure-wide{{ end }}">
-  <a href="{{ .Get "src" }}" aria-label="Open full-size image: {{ .Get "alt" }}">
-    <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" class="{{ .Get "class" }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" />
+  <a href="{{ $src }}" aria-label="Open full-size image: {{ .Get "alt" }}">
+    <img src="{{ $src }}" alt="{{ .Get "alt" }}" class="{{ .Get "class" }}" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" />
   </a>
   {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>

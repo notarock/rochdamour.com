@@ -73,7 +73,9 @@
 {{ $schema := dict "@context" "https://schema.org" "@type" $type "name" $title "description" $description "url" .Permalink "image" $image "inLanguage" .Site.Language.LanguageCode "author" $person }}
 {{ if eq $type "AboutPage" }}{{ $schema = merge $schema (dict "mainEntity" $person) }}{{ end }}
 {{ if and .IsPage (eq .Section "projects") }}
-  {{ $project := dict "@type" "SoftwareSourceCode" "name" .Title "description" $description "author" $person }}
+  {{ $entityType := "CreativeWork" }}
+  {{ with .Params.repository }}{{ $entityType = "SoftwareSourceCode" }}{{ end }}
+  {{ $project := dict "@type" $entityType "name" .Title "description" $description "author" $person }}
   {{ with .Params.repository }}{{ $project = merge $project (dict "codeRepository" .) }}{{ end }}
   {{ if not .Date.IsZero }}{{ $project = merge $project (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ $schema = merge $schema (dict "mainEntity" $project) }}
