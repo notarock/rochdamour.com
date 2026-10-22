@@ -4,9 +4,9 @@ date: 2026-02-01
 draft: false
 weight: 10
 featured: true
-summary: 'A lightweight Twitch chatbot that learns from chat messages and generates responses using Markov chains.'
+summary: 'A Twitch bot that learns a channel’s vocabulary and recombines its words into unexpected replies.'
 params:
-  image: '/projects/acac/cover.jpg'
+  image: '/projects/acac/artwork.png'
   repository: 'https://github.com/notarock/a_c_a_c'
 tags:
   - Go

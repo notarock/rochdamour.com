@@ -31,17 +31,23 @@
 
 <section class="mini-padding home-work" aria-labelledby="selected-work">
   <div class="home-work-heading">
-    <h2 id="selected-work">Selected work</h2>
+    <h2 id="selected-work">Featured</h2>
     <a href="{{ "projects/" | relURL }}">See all projects</a>
   </div>
   <ul class="home-projects" role="list">
     {{ range (where (where .Site.RegularPages "Section" "projects") "Params.featured" true).ByWeight }}
     <li>
       <a class="home-project" href="{{ .RelPermalink }}" aria-labelledby="home-project-{{ .File.ContentBaseName }}">
-        <img src="{{ .Params.image }}" alt="" width="48" height="48" loading="lazy" />
         <div>
           <h3 id="home-project-{{ .File.ContentBaseName }}">{{ .Title }}</h3>
           <p>{{ .Summary }}</p>
+        </div>
+        <div class="home-project-media">
+          {{ if eq .File.ContentBaseName "acac" }}
+          {{ partial "acac-preview.html" . }}
+          {{ else }}
+          {{ partial "project-image.html" . }}
+          {{ end }}
         </div>
       </a>
     </li>

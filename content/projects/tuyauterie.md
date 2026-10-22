@@ -4,10 +4,11 @@ date: 2025-10-29
 draft: false
 weight: 20
 featured: true
-summary: 'A collection of reusable GitHub Actions workflows to streamline CI/CD pipelines.'
+summary: 'Shared build and release automation for my projects, so the same fixes don’t need repeating in every repository.'
 params:
   repository: 'https://github.com/notarock/tuyauterie'
   image: '/projects/tuyauterie/water-pipe.jpg'
+  preview_image: '/projects/tuyauterie/graph.png'
 tags:
   - DevOps
   - CI/CD

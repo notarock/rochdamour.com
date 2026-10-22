@@ -1,0 +1,9 @@
+{{ $src := .Params.preview_image | default .Params.image }}
+{{ $image := dict }}
+{{ if hasPrefix $src "/" }}
+  {{ $image = imageConfig (printf "static%s" $src) }}
+{{ else }}
+  {{ $image = (resources.Get $src).Fill "900x540 BottomLeft q85" }}
+  {{ $src = $image.RelPermalink }}
+{{ end }}
+<img src="{{ $src }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" />
