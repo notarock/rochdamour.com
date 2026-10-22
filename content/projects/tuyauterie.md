@@ -15,6 +15,18 @@ tags:
   - GitHub Actions
 ---
 
+I kept copying the same instructions for building and deploying my projects
+into each repository. When I improved one copy, the others fell behind, and I
+had to make the same changes in several places. *Ugh*
+
+*Tuyauterie* (French for "plumbing") keeps those shared instructions in one
+place. Each project supplies its own settings; GitHub Actions runs the
+appropriate build, release, and deployment steps.
+
+{{< center-image src="/projects/tuyauterie/graph.png" alt="Workflow execution graph showing job dependencies" caption="A recorded run in GitHub Actions. Build jobs branch out before the workflow continues to update deployment configuration." wide=true >}}
+
+[Open the full-size workflow graph](/projects/tuyauterie/graph.png).
+
 ## Project overview
 
 Problem
@@ -32,29 +44,11 @@ Key decision
 Result
 : Projects can select language builds, Docker publishing, and GitOps updates without copying the full pipeline. Improvements to a shared workflow can be reused by its callers.
 
-## The Idea
-
-As I built more projects and maintained multiple repositories, I found myself
-copying the same GitHub Actions workflows over and over again. Each time I
-wanted to build a Docker image, deploy to Kubernetes, or build a Nix flake, I'd
-have to duplicate the same YAML files across repositories. Over time, things would
-get outdated and I constantly needed to backport improvements from newer projects into older ones. *Ugh*
-
-*Tuyauterie* (French for "plumbing") is my solution to this problem: a
-centralized collection of reusable GitHub Actions workflows that can be
-referenced from any of my projects. Instead of maintaining dozens of copies of
-similar workflows, I can now reference a single source of truth and keep my CI/CD
-pipelines consistent and up-to-date.
-
-## What It Does
-
-Tuyauterie provides a single entrypoint workflow (`tuyauterie.yaml`) that orchestrates various CI/CD processes and their executions. This centralized workflow handles different automation tasks based on your configuration, making it easy to manage complex pipelines from one place.
-
 ## How It Works
 
-The workflow is configured through a `.tuyauterie.yaml` file in each repository
-that uses it. This configuration file defines the build type, release strategy,
-and deployment settings. Here's an example:
+A single reusable GitHub Actions workflow reads a `.tuyauterie.yaml` file from
+each repository that uses it. This configuration file defines the build type,
+release strategy, and deployment settings. Here's an example:
 
 ```yaml
 version: 1
@@ -88,10 +82,6 @@ jobs:
     secrets:
       GITOPS_REPOSITORY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
-
-Based on the configuration, Tuyauterie orchestrates multiple jobs:
-
-{{< center-image src="/projects/tuyauterie/graph.png" alt="Workflow execution graph showing job dependencies" caption="The workflow branches into build jobs before continuing to release and deployment. Open the image to inspect the full graph." wide=true >}}
 
 The workflow provides clear feedback through GitHub Actions job summaries,
 showing exactly what was built, tested, and deployed:
