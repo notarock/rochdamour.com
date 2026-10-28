@@ -303,7 +303,7 @@ ffmpeg \
 
 This was actually the hardest part of creating Slopify. Programmatically
 assembling the video required learning how to use
-[ffmpeg-go](github.com/u2takey/ffmpeg-go) as well as FFmpeg itself. The package
+[ffmpeg-go](https://github.com/u2takey/ffmpeg-go) as well as FFmpeg itself. The package
 simplifies this task by providing bindings to help construct FFmpeg commands.
 
 This code snippet demonstrates how to crop a video to match the shorter of the
