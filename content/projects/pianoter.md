@@ -8,7 +8,7 @@ params:
   image: '/projects/pianoter/cover.png'
   preview_image: '/projects/pianoter/screenshot-3.png'
   repository: 'https://github.com/notarock/pianoter'
-  live: 'https://pianoter.notarock.lol'
+  live: 'https://pianoter.notarock.lol/login'
   slop: 75
 tags:
   - Go
@@ -17,21 +17,22 @@ tags:
   - Music
 ---
 
-## The Idea
+Pick up a new piece, work on it for a few weeks, then set it aside. It’s easy to
+forget it ever existed. Your repertoire becomes a graveyard of half-learned
+pieces you swear you’ll come back to eventually.
 
-Anyone who has spent time learning an instrument knows the struggle: you pick up a new piece, work on it for a few weeks, set it aside, and then completely forget it ever existed. Your repertoire ends up being a graveyard of half-learned pieces you swear you'll come back to eventually.
+I built Pianoter to keep track of what I’m learning, where I left off, and what
+I should revisit. It keeps each piece’s status, learning stages, and practice
+history together, rather than trying to fit piano practice into a spreadsheet
+or a general task manager.
 
-I wanted a simple way to keep track of what I'm learning, where I left off, and which pieces I should be revisiting before they fade from memory entirely. Spreadsheets felt too clunky, and general task managers don't really understand the concept of "I learned this piece but haven't played it in two months."
-
-So I built Pianoter: a web application specifically designed around the lifecycle of learning a piano piece.
+{{< center-image src="/projects/pianoter/screenshot-3.png" alt="Pianoter repertoire list showing pieces, their statuses, and when they were last played" caption="The repertoire view keeps each piece, its current status, and its last-played date together." >}}
 
 ## How It Works
 
 The core concept is built around **piece statuses**. Every piece in your library lives in one of a few states: it might be sitting on your wishlist, actively being learned, polished and ready to perform, or shelved for later. Moving a piece through these states is how you track progress over time.
 
-{{< center-image src="/projects/pianoter/screenshot-3.png" alt="Pianoter repertoire list showing pieces and their statuses" caption="The repertoire view keeps each piece and its current status together." >}}
-
-Beyond statuses, pieces also have **learning stages**, from playing hands separately all the way to performance-ready. This distinction matters because a piece can be "active" but still in early hands-separate territory, and that context is useful when you come back to it after a break.
+Beyond statuses, pieces also have **learning stages**, from playing hands separately all the way to performance-ready. A piece can be “active” while you’re still practicing hands separately. Keeping track of that helps when you return after a break.
 
 The dashboard ties everything together. At a glance, you can see how many pieces you're currently working on and, more usefully, a set of "to revisit" tables: pieces you haven't touched in 7, 14, 30, or 60 days. It's a gentle nudge to go back to something before muscle memory fully evaporates.
 
@@ -56,4 +57,4 @@ The whole thing is packaged with Docker Compose, so spinning up a local instance
 
 Pianoter scratches a very specific itch, but it's been a useful exercise in building a full-stack application from scratch with a real use case in mind. It's not trying to be a general-purpose practice tracker. It's opinionated about how learning a piece works, and that's kind of the point.
 
-If you're a pianist tired of losing track of your repertoire, feel free to check out the [GitHub repository](https://github.com/notarock/pianoter).
+If you're a pianist tired of losing track of your repertoire, [try my instance](https://pianoter.notarock.lol/login) or check out the [GitHub repository](https://github.com/notarock/pianoter).
