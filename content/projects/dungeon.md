@@ -13,24 +13,19 @@ tags:
   - Game
 ---
 
-## The Idea
-
 While playing a roguelike video game, I found myself wondering: *How does this
 game consistently generate a "new" level every time I start a new game?*
 
-Inspired by this question, I decided to explore how to implement a procedural
-level generator in Go. To test the generator, I created a simple text-based
-dungeon crawler game. This project allowed me to dive into procedural generation
-concepts and apply them in a fun, hands-on way.
+I built a procedural level generator in Go, then a simple text-based dungeon
+crawler to test it. The goal was to generate maps I could explore, not to make
+a polished game.
+
+{{< center-image src="/projects/dungeon/full-map.png" alt="Generated dungeon map with rectangular rooms, connecting corridors, and the player marked as @ near the upper left" caption="A generated dungeon. Rooms and corridors form the map; @ marks the player. Open the image to inspect it at full size." >}}
 
 ## Gameplay
 
-The game itself is intentionally simple: players can move around and discover
-the map. My main goal was not to create a polished game but to explore and
-implement the mechanics of procedural map generation.
-
-Here’s a quick demo showing that the game is fully functional, even if
-minimalistic:
+The player can move around and discover the map. This recording shows the
+dungeon crawler in action:
 
 {{< center-image src="/projects/dungeon/gameplay.gif" alt="A player, shown as @, moving through a procedurally generated dungeon" caption="Gameplay recording. Open the image to view it at full size." >}}
 
@@ -74,7 +69,3 @@ to dynamically adjust and place more rooms in heavily partitioned areas. While
 it’s possible to normalize room sizes to address this, I decided to stick with
 the simpler approach since my main interest was exploring the BSP algorithm
 itself.
-
-Here's the final product:
-
-{{< center-image src="/projects/dungeon/full-map.png" alt="Fully generated map"  >}}
