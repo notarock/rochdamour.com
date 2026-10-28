@@ -14,6 +14,16 @@ tags:
   - Chatbot
 ---
 
+Some Twitch bots pick up a channel's vocabulary and turn it into funny word
+salads. I wanted my own version of bots like BinyotBot and a_n_i_v: something
+lightweight that learns from chat and occasionally says something ridiculous.
+The name `a_c_a_c` stands for “a cheap aniv clone,” a nod to a_n_i_v.
+
+The bot remembers which words tend to follow each other, then uses those
+patterns to assemble a new message from the chat it has read.
+
+{{< acac-preview >}}
+
 ## Project overview
 
 Problem
@@ -30,14 +40,6 @@ Key decision
 
 Result
 : A working bot with per-channel reply frequency, ignored-bot lists, and filters for generated messages. It runs from a binary or Docker.
-
-## The Idea
-
-If you've ever spent time watching Twitch streams, you've probably seen chatbots that seem to randomly generate messages based on what people are saying. Bots like BinyotBot and a_n_i_v who say silly things, send random emotes and just... say funny word salads.
-
-I wanted to build my own version of this kind of bot. The goal was simple: create a lightweight chatbot that learns from chat messages in real-time and generates responses using a Markov chain algorithm. The result is `a_c_a_c`, a cheap clone of a_n_i_v that's easy to deploy and occasionally produces some funny interactions.
-
-The name itself is a playful nod to the original bot it was inspired by, following the same underscore-separated vowel pattern.
 
 ## How It Works
 
