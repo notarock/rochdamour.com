@@ -1,10 +1,12 @@
 ---
 title: 'Technews Bot'
+weight: 30
 date: 2022-12-10
 draft: false
 summary: 'Read technology news sites and send articles of interest to Discord.'
 params:
   image: '/projects/technews-bot/cover.png'
+  preview_image: '/projects/technews-bot/example.png'
   repository: 'https://github.com/notarock/technews-bot'
 tags:
   - Go
@@ -45,4 +47,3 @@ time I check Discord, there’s usually a handful of interesting reads waiting f
 me.
 
 {{< center-image src="/projects/technews-bot/example.png" alt="Technews Bot posted 3 articles to a discord channel"  >}}
-

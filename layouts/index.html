@@ -11,15 +11,15 @@
   </div>
   {{ $rack := (resources.Get "homelab.jpeg").Crop "1120x2048 Left" }}
   {{ $small := $rack.Fill "480x540 Bottom q85" }}
-  {{ $large := $rack.Fill "960x1080 Bottom q85" }}
+  {{ $large := $rack.Fill "1120x1260 Bottom q85" }}
   <figure class="home-lab">
     <img
       src="{{ $large.RelPermalink }}"
-      srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w"
-      sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1120px) 44vw, 445px"
+      srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 1120w"
+      sizes="(max-width: 767px) 100vw, (max-width: 1200px) 52vw, 630px"
       alt="Rack-mounted servers and storage in Roch's home lab"
-      width="960"
-      height="1080"
+      width="1120"
+      height="1260"
       fetchpriority="high"
       decoding="async"
     />

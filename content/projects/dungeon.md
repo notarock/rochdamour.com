@@ -1,10 +1,12 @@
 ---
 title: 'Dungeon'
+weight: 60
 date: 2022-05-09
 draft: false
 summary: 'Simple text-based roguelike game to mess around with procedural map generation.'
 params:
   image: '/projects/dungeon/cover.png'
+  preview_image: '/projects/dungeon/full-map.png'
   repository: 'https://github.com/notarock/dungeon'
 tags:
   - Go

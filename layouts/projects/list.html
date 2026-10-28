@@ -1,23 +1,35 @@
 {{ define "main" }}
+{{ $projects := (where .RegularPages "Params.featured" "ne" true).ByWeight }}
+{{ $paginated := $projects }}
+{{ if gt (len $projects) 4 }}
+  {{/* Reserve two slots on page one, then omit them to show four projects instead of six. */}}
+  {{ $paginated = (first 2 $projects) | append $projects }}
+{{ end }}
+{{ $pager := .Paginate $paginated 6 }}
+{{ $visible := $pager.Pages }}
+{{ if and (eq $pager.PageNumber 1) (gt (len $projects) 4) }}
+  {{ $visible = after 2 $visible }}
+{{ end }}
 <div class="jumbotron page-intro">
-  <h1>Projects</h1>
-  <p class="lead">Tools I use, infrastructure I run, and experiments along the way.</p>
+  <h1>Portfolio</h1>
 </div>
 
-<section class="mini-padding" aria-labelledby="selected-work">
-  <h2 id="selected-work">Selected work</h2>
+{{ if eq $pager.PageNumber 1 }}
+<section class="mini-padding selected-work" aria-labelledby="selected-work">
+  <h2 id="selected-work">Featured</h2>
   {{ range (where .RegularPages "Params.featured" true).ByWeight }}
     {{ partial "featured-project.html" . }}
   {{ end }}
 </section>
+{{ end }}
 
-<section class="mini-padding experiments" aria-labelledby="more-projects">
-  <h2 id="more-projects">More projects &amp; experiments</h2>
-  <p class="text-muted">Smaller tools, side projects, and ideas I wanted to try.</p>
-  <div class="experiment-list">
-    {{ range (where .RegularPages "Params.featured" "ne" true).ByDate.Reverse }}
-    <a class="experiment" href="{{ .RelPermalink }}">
-      <h3>{{ .Title }}</h3>
+<section class="mini-padding{{ if eq $pager.PageNumber 1 }} experiments{{ end }}" aria-label="Projects">
+  {{ if eq $pager.PageNumber 1 }}<h2>More</h2>{{ end }}
+  <div class="visual-projects">
+    {{ range $visible }}
+    <a class="visual-project" href="{{ .RelPermalink }}" aria-labelledby="visual-{{ .File.ContentBaseName }}">
+      <div class="visual-project-image{{ if not .Params.preview_image }} project-cover{{ end }}">{{ partial "project-image.html" . }}</div>
+      <h3 id="visual-{{ .File.ContentBaseName }}">{{ .Title }}</h3>
       <p>{{ .Summary }}</p>
       <ul class="project-tags" aria-label="Technologies and topics">
         {{ range .Params.tags }}<li>{{ . }}</li>{{ end }}
@@ -26,4 +38,11 @@
     {{ end }}
   </div>
 </section>
+{{ if gt $pager.TotalPages 1 }}
+<nav class="project-pagination mini-padding" aria-label="Project pages">
+  {{ with $pager.Prev }}<a href="{{ .URL }}" rel="prev">Previous</a>{{ end }}
+  <span class="text-muted">Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+  {{ with $pager.Next }}<a href="{{ .URL }}" rel="next">Next</a>{{ end }}
+</nav>
+{{ end }}
 {{ end }}

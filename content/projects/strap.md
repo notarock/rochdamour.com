@@ -1,5 +1,6 @@
 ---
 title: 'Strap'
+weight: 20
 date: 2026-05-15
 draft: false
 summary: 'A background agent harness that picks tasks from a checklist, hands them to an AI coding agent, and opens a pull request automatically. A short-lived experiment that taught me a lot about the agent automation loop.'

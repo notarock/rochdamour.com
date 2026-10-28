@@ -1,5 +1,6 @@
 ---
 title: 'Slopify'
+weight: 40
 date: 2024-09-20
 draft: false
 summary: 'Automated video-montage based on a reddit comment thread.'
@@ -367,4 +368,3 @@ edits felt pretty bland compared to what you typically find on TikTok.
 For the sake of experimentation, I would definitely say it was worth the effort.
 
 {{< center-image src="/projects/slopify/science.jpg" alt="Dog in lab coat captioned I have no idea what I am doing"  >}}
-

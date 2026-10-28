@@ -1,10 +1,12 @@
 ---
 title: 'Pianoter'
+weight: 50
 date: 2026-03-20
 draft: false
 summary: 'A full-stack web app for tracking piano practice sessions and managing your repertoire.'
 params:
   image: '/projects/pianoter/cover.png'
+  preview_image: '/projects/pianoter/screenshot-3.png'
   repository: 'https://github.com/notarock/pianoter'
   live: 'https://pianoter.notarock.lol'
   slop: 75

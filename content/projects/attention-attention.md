@@ -1,5 +1,6 @@
 ---
 title: 'attention-attention'
+weight: 70
 date: 2020-06-23
 draft: false
 summary: 'The university alarm that we missed during the pandemic.'

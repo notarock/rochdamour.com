@@ -1,6 +1,9 @@
 ---
 title: 'The homelab behind this site'
+weight: 10
 date: 2026-10-21
+params:
+  preview_image: 'homelab.jpeg'
 summary: 'A rack at home, NixOS hosts, and a k3s cluster running this website. How the code becomes a container and reaches the cluster through GitOps.'
 tags:
   - NixOS

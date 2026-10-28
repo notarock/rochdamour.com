@@ -8,27 +8,11 @@
   </div>
   {{ if eq .File.ContentBaseName "tuyauterie" }}
   <figure class="workflow-preview">
-    <figcaption><code>.tuyauterie.yaml</code></figcaption>
-    <ol class="workflow-stages" role="list">
-      <li>Build</li>
-      <li>Publish</li>
-      <li>GitOps</li>
-    </ol>
-    <p class="workflow-caption">Language and Docker builds, with configured release rules and optional GitOps updates.</p>
+    {{ partial "project-image.html" . }}
+    <figcaption class="workflow-caption">A recorded run in GitHub Actions.</figcaption>
   </figure>
   {{ else if eq .File.ContentBaseName "acac" }}
-  <figure class="markov-preview">
-    <figcaption class="markov-identity">
-      <img src="{{ .Params.image }}" alt="" width="48" height="48" loading="lazy" />
-      <span>Chat in. Word salad out.</span>
-    </figcaption>
-    <ol class="markov-stages" role="list">
-      <li><strong>Read</strong><span>Chat messages</span></li>
-      <li><strong>Learn</strong><span>Word sequences</span></li>
-      <li><strong>Reply</strong><span>A new message</span></li>
-    </ol>
-    <p class="markov-caption">Reply frequency and ignored bots are set per channel.</p>
-  </figure>
+  {{ partial "acac-preview.html" . }}
   {{ else }}
   <div class="project-preview{{ if not .Params.preview_image }} project-artwork{{ end }}">
     <img src="{{ .Params.preview_image | default .Params.image }}" alt="" loading="lazy" />
