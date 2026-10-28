@@ -40,9 +40,9 @@
 </section>
 {{ if gt $pager.TotalPages 1 }}
 <nav class="project-pagination mini-padding" aria-label="Project pages">
-  {{ with $pager.Prev }}<a href="{{ .URL }}" rel="prev">Previous</a>{{ end }}
+  {{ with $pager.Prev }}<a class="primary-link" href="{{ .URL }}" rel="prev">Previous</a>{{ else }}<span class="primary-link" aria-disabled="true">Previous</span>{{ end }}
   <span class="text-muted">Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
-  {{ with $pager.Next }}<a href="{{ .URL }}" rel="next">Next</a>{{ end }}
+  {{ with $pager.Next }}<a class="primary-link" href="{{ .URL }}" rel="next">Next</a>{{ else }}<span class="primary-link" aria-disabled="true">Next</span>{{ end }}
 </nav>
 {{ end }}
 {{ end }}

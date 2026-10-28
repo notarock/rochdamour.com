@@ -169,8 +169,12 @@ a:has(.project-card):hover { text-decoration: none; }
 .project-cover img { object-position: center; }
 .visual-project h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .visual-project > p { color: var(--muted); margin: 0; }
-.project-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; margin-top: 3rem; }
-.project-pagination a { display: inline-flex; align-items: center; min-height: 44px; }
+.project-pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.5rem; margin-top: 3rem; }
+.project-pagination .primary-link { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 5.5rem; min-height: 44px; padding-inline: 0.5rem; }
+.project-pagination > :first-child { grid-column: 1; grid-row: 1; justify-self: end; }
+.project-pagination > .text-muted { grid-column: 2; grid-row: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.project-pagination > :last-child { grid-column: 3; grid-row: 1; justify-self: start; }
+.project-pagination [aria-disabled="true"], .project-pagination [aria-disabled="true"]:hover { background: var(--surface); color: var(--muted); }
 
 .home-intro {
     display: grid;
