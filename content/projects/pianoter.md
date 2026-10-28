@@ -8,7 +8,7 @@ params:
   image: '/projects/pianoter/cover.png'
   preview_image: '/projects/pianoter/screenshot-3.png'
   repository: 'https://github.com/notarock/pianoter'
-  live: 'https://pianoter.notarock.lol/login'
+  live: 'https://pianoter.notarock.lol/'
   slop: 75
 tags:
   - Go
@@ -57,4 +57,4 @@ The whole thing is packaged with Docker Compose, so spinning up a local instance
 
 Pianoter scratches a very specific itch, but it's been a useful exercise in building a full-stack application from scratch with a real use case in mind. It's not trying to be a general-purpose practice tracker. It's opinionated about how learning a piece works, and that's kind of the point.
 
-If you're a pianist tired of losing track of your repertoire, [try my instance](https://pianoter.notarock.lol/login) or check out the [GitHub repository](https://github.com/notarock/pianoter).
+If you're a pianist tired of losing track of your repertoire, [try my instance](https://pianoter.notarock.lol/) or check out the [GitHub repository](https://github.com/notarock/pianoter).
