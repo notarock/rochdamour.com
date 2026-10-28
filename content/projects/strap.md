@@ -15,11 +15,20 @@ tags:
   - CLI
 ---
 
-## The Idea
+Running a coding agent was only part of the job. For each task, I still had to
+prepare a prompt, launch the agent, commit the changes, open a pull request, and
+update my checklist. With a backlog of small improvements, that ceremony added up.
 
-Strap started as a work hackathon project. The premise was simple: AI coding agents are getting good enough to handle real tasks, but wiring one up to a project still requires a lot of manual ceremony: write a prompt, launch the agent, wait, review, commit, open a PR, update your task list, repeat. The overhead adds up fast when you have a backlog of small-to-medium improvements sitting around.
+I built Strap during a work hackathon to automate that loop:
 
-The hackathon gave it a deadline, and the result was my attempt to cut that loop down to almost nothing. You write tasks as checkboxes in a `TASK.md` file, run `strap run`, and it handles the rest: renders a prompt, fires up `claude-code` or `opencode` as a subprocess, streams the output, commits the changes to a new branch, and opens a pull request on GitHub or GitLab.
+1. **Write a task** as an unchecked item in `TASK.md`.
+2. **Run `strap run`** to hand it to `claude-code` or `opencode` and stream the output.
+3. **Review the pull request** after Strap commits the changes to a new branch,
+   opens the PR or MR, and updates the checklist with the result.
+
+In practice, I only ran it for a few days before switching to @claude and
+@cursor inside Slack, which fit more naturally into how I actually work.
+Strap stayed a short-lived experiment rather than becoming my everyday tool.
 
 ## How It Works
 
@@ -49,6 +58,6 @@ Strap is written in Go. The CLI is built with Cobra, and the server exposes a sm
 
 ## Wrapping Up
 
-Strap is unabashedly slopware, vibe-coded and rough around the edges. In practice I only ran it for a few days before switching to @claude and @cursor inside Slack, which fit more naturally into how I actually work. Still, building it was a useful exercise in thinking through the agent automation loop, and the bones are solid enough that someone with a different workflow might find it genuinely useful.
+Strap is unabashedly slopware, vibe-coded and rough around the edges. Still, building it was a useful exercise in thinking through the agent automation loop, and the bones are solid enough that someone with a different workflow might find it genuinely useful.
 
 The source is on [GitHub](https://github.com/notarock/strap) if you want to try it out.
