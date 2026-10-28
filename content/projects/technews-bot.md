@@ -14,36 +14,23 @@ tags:
   - Chatbot
 ---
 
-## The Idea
+I missed the simplicity of RSS: subscribe to what interests you and find it all
+in one place. Keeping up with tech news meant jumping between Hacker News,
+Reddit, and Lobste.rs instead.
 
-Lately, I’ve been feeling nostalgic for the good old days of RSS feeds. You
-would subscribe to a feed, and all your favorite articles and news would
-magically show up in one place. It was simple and so effective!
+I already had a Discord server for personal projects and random notes, so I
+built Technews Bot to bring the news there. It checks news sites, filters
+articles to match my interests, and posts them to a channel throughout the day.
 
-Now, tech news and interesting articles are scattered all over, and if I want to
-keep up, I have to jump between sites like Hacker News, Reddit, Lobste.rs etc.
+{{< center-image src="/projects/technews-bot/example.png" alt="Three Technews Bot posts in Discord, with article titles, sources, authors, and topic tags where available" caption="Articles from Lobste.rs and Hacker News collected in one Discord channel." >}}
 
-I wanted a way to filter all that noise and pull in only the stuff that actually
-interests me. That’s when it hit me: why not make a bot that does this for me? I
-already have a little Discord server set up for my personal projects and random
-notes, so adding a bot to aggregate news seemed like a fun experiment.
+## Configuring it in Discord
 
-## The Plan: A News Bot with Chat Commands
+The bot is configurable through chat commands. I can list the channels and
+subjects it follows, or add and remove subjects without leaving Discord.
 
-The idea was pretty simple—build a bot that checks news sites, filter articles
-that fit my interests, and send them straight into a channel on my server.
-since it’s Discord, I thought it’d be cool to make the bot configurable via chat
-commands. That way, I can tweak filters or just get it to spit
-out an update, all with a quick message.
+{{< center-image src="/projects/technews-bot/status.png" alt="The !technews help command lists help, list, add, and remove commands" caption="The help command shows how to manage subjects for each channel." >}}
 
-{{< center-image src="/projects/technews-bot/status.png" alt="Example output of a !status command"  >}}
-
-This little bot brings back the feel of RSS but with more control and
-customization. And it’s nice to have everything I’m interested in waiting for me
-in one place. Technews Bot sends articles during the day, so
-I don’t have to keep checking various sites. It’s like having my own little
-research assistant that curates content while I focus on other things. By the
-time I check Discord, there’s usually a handful of interesting reads waiting for
-me.
-
-{{< center-image src="/projects/technews-bot/example.png" alt="Technews Bot posted 3 articles to a discord channel"  >}}
+It brings back the part of RSS I liked: interesting reads waiting in one place.
+By the time I check Discord, there’s usually a handful of articles to browse
+without another round of checking news sites.
