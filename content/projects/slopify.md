@@ -10,48 +10,41 @@ tags:
   - Go
   - Media
 ---
-## The Idea
+Slopify takes a Reddit comment thread and turns it into a short video. A
+generated voice reads the comments over gameplay footage, with subtitles and a
+title card.
+
+I built it to find out how much work it would take to automate that kind of
+brainrot content. The Go CLI brings together web scraping, Google Cloud APIs,
+and FFmpeg to generate the video and upload it to YouTube.
 
 {{< note >}}
 I’ve decided against open-sourcing this project. There is already an abundance of low-effort content on the internet as it is...
 {{< /note >}}
 
-Automagically create brainrot short-form content from reddit comment.
+## From a thread to a short
 
-[Like this](https://www.youtube.com/shorts/HSGBtyGVu7Q)
-or [That](https://www.youtube.com/shorts/W15L4nmEJDc) or [anything here](https://www.youtube.com/@skyshadowpeak/shorts).
+{{< youtube id="W15L4nmEJDc" title="Reddit story about an airplane seat swap, narrated over gameplay footage" loading="lazy" >}}
 
-If you are familiar with the [Dead Internet
-Theory](https://en.wikipedia.org/wiki/Dead_Internet_theory), this project was my
-personal experiment to see how much effort is required to recreate the type of
-videos you see on social media. This trend has become so widespread that [Subway
-Surfer
-gameplay](https://knowyourmeme.com/memes/overstimulation-videos-sludge-content)
-has even turned into a meme. The core concept is simple: pairing a random,
-visually engaging video—like a gameplay clip—with a voice-over to hold the
-attention of the average social media user just long enough for the video to
-“perform” well in terms of engagement.
+[Watch the airplane-seat story on YouTube](https://www.youtube.com/shorts/W15L4nmEJDc),
+[watch another example](https://www.youtube.com/shorts/HSGBtyGVu7Q),
+or [browse the channel](https://www.youtube.com/@skyshadowpeak/shorts).
 
-Many content creators on Youtube promote running this kind of "Faceless" content
-machine. The idea is to create a faceless social media account and monetize it
-by generating an endless amount of content effortlessly. However, these
-YouTubers are often selling a dream and are making a significant profit
-promoting the very tools they recommend.
+## Why I built it
 
-This led me to wonder: How difficult (or easy) would it be to automate content
-creation by repurposing Reddit comment threads and posting them on a faceless
-social media channel? With tools like FFmpeg, web scraping, and a few cloud
-APIs, I could likely automate the entire process of creating and uploading
-videos to YouTube with minimal manual efforts.
+The combination of narration and unrelated footage has become so widespread
+that [Subway Surfer gameplay](https://knowyourmeme.com/memes/overstimulation-videos-sludge-content)
+is a meme of its own. Videos promoting “faceless” content channels made me
+curious about how much of the production could actually be automated.
 
-And that's what I did.
+With the [Dead Internet Theory](https://en.wikipedia.org/wiki/Dead_Internet_theory)
+in mind, I wanted to try building the pipeline myself rather than buying into
+the promise of an effortless content business.
 
 ## The Plan
 
-The plan was straightforward: build a CLI tool that takes a Reddit URL as input
-and generates a video that reads out the thread, layered over a visually
-stimulating background video. Since I enjoy working with Go, it was the natural
-language choice for this project.
+I used Go for the CLI. It accepts a Reddit URL or saved thread HTML, with
+settings for background footage and YouTube credentials.
 
 With the [Viper](https://github.com/spf13/viper) package, building user-friendly CLIs is easy. In no time, I had a functional base CLI with a decent interface.
 
