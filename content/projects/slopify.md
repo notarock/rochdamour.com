@@ -61,7 +61,7 @@ Flags:
 
 Global Flags:
       --footage string           Directory to search for footage. If not provided, the default footage will be used.
-      --oauthConfigFile string   Path to your 0AUTH client secret file. (default "youtubeConfig.json")
+      --oauthConfigFile string   Path to your OAuth client secret file. (default "youtubeConfig.json")
       --tokenFile string         Path to your token file where you want to store your YouTube token.
 ```
 

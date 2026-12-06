@@ -48,7 +48,7 @@ they should be. Using Binary Space Partitioning (BSP), the entire canvas is
 treated as a root node, and areas within the canvas are recursively partitioned
 to define room boundaries.
 
-From [the BDP article on Wikipedia](https://en.wikipedia.org/wiki/Binary_space_partitioning): 
+From [the BSP article on Wikipedia](https://en.wikipedia.org/wiki/Binary_space_partitioning): 
 
 {{< emphasis >}}
 Binary space partitioning is a generic process of recursively dividing a scene into two until the partitioning satisfies one or more requirements.

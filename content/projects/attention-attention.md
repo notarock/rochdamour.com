@@ -15,7 +15,7 @@ tags:
 Late-night sessions at my university's student club,
 [CEDILLE](http://cedille.etsmtl.ca), had a familiar ending: the 1:45am and 2:00am
 closing alarms. We’d be messing around with software and servers, procrastinating
-on school work, until the reminder to head out or check in with security.
+on schoolwork, until the reminder to head out or check in with security.
 
 When the pandemic hit, everything moved online, and we were forced to hang out
 on Discord instead. Without those alarms, it was way too easy to stay up way too
