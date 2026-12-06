@@ -33,7 +33,7 @@ or [browse the channel](https://www.youtube.com/@skyshadowpeak/shorts).
 ## Why I built it
 
 The combination of narration and unrelated footage has become so widespread
-that [Subway Surfer gameplay](https://knowyourmeme.com/memes/overstimulation-videos-sludge-content)
+that [Subway Surfers gameplay](https://knowyourmeme.com/memes/overstimulation-videos-sludge-content)
 is a meme of its own. Videos promoting “faceless” content channels made me
 curious about how much of the production could actually be automated.
 
