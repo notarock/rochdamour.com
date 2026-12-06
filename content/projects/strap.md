@@ -32,7 +32,7 @@ Strap stayed a short-lived experiment rather than becoming my everyday tool.
 
 ## How It Works
 
-The core loop is pretty straightforward. Strap reads `TASK.md` and picks the first unchecked `[ ]` item, then renders the task title and any indented description lines into a prompt. If you've configured context files, those get injected too along with the last ten git commits. The prompt goes to the agent CLI, output streams live to the terminal and gets saved to a log file. After a successful run, changes are committed to a branch named `strap/<id>-<slug>` and a PR or MR is opened via the `gh` or `glab` CLI. The checkbox flips to `[x]` or `[!]` depending on how it went, and the PR URL gets appended inline.
+The core loop is pretty straightforward. Strap reads `TASK.md` and picks the first unchecked `[ ]` item, then renders the task title and any indented description lines into a prompt. If you've configured context files, those get injected too along with the last ten Git commits. The prompt goes to the agent CLI, output streams live to the terminal and gets saved to a log file. After a successful run, changes are committed to a branch named `strap/<id>-<slug>` and a PR or MR is opened via the `gh` or `glab` CLI. The checkbox flips to `[x]` or `[!]` depending on how it went, and the PR URL gets appended inline.
 
 The task file format is plain GitHub-flavoured Markdown, so it doubles as readable project documentation and works in any editor.
 

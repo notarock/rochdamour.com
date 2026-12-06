@@ -46,7 +46,7 @@ Result
 At its core, `a_c_a_c` uses Markov chains to learn from chat messages. Every message sent in the channel is read and used to build a probabilistic model of how words connect to each other. When it's time to send a message, the bot generates text by following the chains of words it has learned.
 
 The bot keeps track of two types of messages:
-- **Received messages**: Everything the bot reads from a channel's chat, stored in plaintext file
+- **Received messages**: Everything the bot reads from a channel's chat, stored in a plain text file
 - **Sent messages**: Everything the bot itself has said, stored in plaintext
 
 This allows the bot to learn continuously and also provides the option to review what it's been saying (which can be... interesting).
@@ -72,7 +72,7 @@ Sometimes it mirrors the vibe of the chat perfectly, other times it creates biza
 
 ## Wrapping Up
 
-Building `a_c_a_c` was a fun dive into natural language processing (in a very loose sense of the term) and Twitch (irc) bot development. It's rewarding to see the bot learn and adapt to different chat cultures, and the occasional gems it produces make it all worthwhile.
+Building `a_c_a_c` was a fun dive into natural language processing (in a very loose sense of the term) and Twitch IRC bot development. It's rewarding to see the bot learn and adapt to different chat cultures, and the occasional gems it produces make it all worthwhile.
 
 If you're interested in running your own instance or just want to explore how it works, check out the [GitHub repository](https://github.com/notarock/a_c_a_c). And if you want to see it in action, feel free to request it for your channel!
 

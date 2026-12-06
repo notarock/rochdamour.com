@@ -3,7 +3,7 @@ title: 'Slopify'
 weight: 40
 date: 2024-09-20
 draft: false
-summary: 'Automated video-montage based on a reddit comment thread.'
+summary: 'Automated video montage based on a Reddit comment thread.'
 params:
   image: '/projects/slopify/cover.png'
 tags:
@@ -156,7 +156,7 @@ footage, and roll with it.
 
 I won’t go into the details of building the initial media library, but here are some helpful links:
 
-[Copyright Free Gameplay - Youtube](https://www.youtube.com/results?search_query=copyright+free+gameplay)
+[Copyright-Free Gameplay - YouTube](https://www.youtube.com/results?search_query=copyright+free+gameplay)
 
 [https://github.com/yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp)
 
@@ -239,8 +239,8 @@ audio, and the transcription API returns what it detects. The response includes
 a timestamp for every word spoken in the video, along with their respective
 timestamps.
 
-From this information, we can build a [SRT
-File](https://www.speechpad.com/captions/srt) and have `ffmpeg` handled the
+From this information, we can build an [SRT
+file](https://www.speechpad.com/captions/srt) and have `ffmpeg` handle the
 captions on the video.
 
 ```go {class="table-responsive"}
