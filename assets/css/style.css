@@ -275,7 +275,6 @@ a:has(.project-card):hover { text-decoration: none; }
 
 .shortcodes-note, .shortcodes-emphasis {
     background: var(--surface);
-    border-left: 2px solid var(--accent);
     padding: 1.25rem;
     margin: 1.5rem 0;
     width: 100%;
