@@ -4,3 +4,6 @@ result
 
 .hugo_build.lock
 /.agents/
+/.playwright-mcp/
+/resources/_gen/
+/skills-lock.json
