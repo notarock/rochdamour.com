@@ -8,6 +8,7 @@ params:
   image: '/projects/technews-bot/cover.png'
   preview_image: '/projects/technews-bot/example.png'
   repository: 'https://github.com/notarock/technews-bot'
+  install: 'https://discord.com/oauth2/authorize?client_id=1020502388462854165'
 tags:
   - Go
   - Discord

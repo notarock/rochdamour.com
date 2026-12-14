@@ -7,7 +7,7 @@
     <h1>{{ .Title }}</h1>
   </div>
   <p class="lead">{{ .Summary }}</p>
-  {{ if or .Params.repository .Params.live }}
+  {{ if or .Params.repository .Params.live .Params.install }}
   <div class="article-actions">
     {{ if .Params.repository }}
     <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.repository }}">
@@ -17,6 +17,11 @@
     {{ if .Params.live }}
     <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.live }}">
       <i class="mr-1" data-feather="globe" aria-hidden="true"></i> Visit Instance
+    </a>
+    {{ end }}
+    {{ if .Params.install }}
+    <a class="btn btn-sm hover-border d-flex align-items-center gap-1" href="{{ .Params.install }}">
+      <i class="mr-1" data-feather="plus-circle" aria-hidden="true"></i> Add to Discord
     </a>
     {{ end }}
   </div>
