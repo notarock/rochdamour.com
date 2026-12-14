@@ -13,11 +13,6 @@ languages:
     level: Fluent
   - name: Spanish
     level: Basic
-resumes:
-  - language: Français
-    url: /files/Roch_Damour-CV-fr-2026.pdf
-  - language: English
-    url: /files/Roch_Damour-CV-en-2026.pdf
 ---
 
 ## At work

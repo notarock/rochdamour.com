@@ -17,14 +17,6 @@
         {{ end }}
       </dl>
     </section>
-    <section aria-labelledby="about-resume">
-      <h2 id="about-resume">Résumé</h2>
-      <ul class="list-unstyled">
-        {{ range .Params.resumes }}
-        <li><a href="{{ .url | relURL }}" type="application/pdf">{{ .language }} (PDF)</a></li>
-        {{ end }}
-      </ul>
-    </section>
   </div>
 </article>
 {{ end }}
