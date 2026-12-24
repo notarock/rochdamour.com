@@ -120,14 +120,14 @@ a:has(.project-card):hover { text-decoration: none; }
     line-height: 1.5;
 }
 
-.selected-work .featured-project { background: var(--surface); padding: clamp(1.25rem, 3vw, 2rem); margin-top: 1.5rem; }
 .featured-project {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space);
     align-items: center;
-    padding-block: 2rem;
+    margin-top: 2rem;
 }
+.featured-project + .featured-project { margin-top: 3rem; }
 .featured-project, .featured-project:visited, .experiment, .experiment:visited { color: var(--text); }
 .featured-project:hover, .experiment:hover { text-decoration: none; }
 .experiment:hover h3 { color: var(--accent); }
