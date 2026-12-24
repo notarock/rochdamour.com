@@ -5,7 +5,7 @@ date: 2024-09-20
 draft: false
 summary: 'Automated video montage based on a Reddit comment thread.'
 params:
-  image: '/projects/slopify/cover.png'
+  image: '/projects/slopify/pilotredsun-chef.png'
 tags:
   - Go
   - Media
