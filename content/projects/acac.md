@@ -4,7 +4,7 @@ date: 2026-02-01
 draft: false
 weight: 10
 featured: true
-summary: 'A Twitch bot that learns a channel’s vocabulary and recombines its words into unexpected replies.'
+summary: 'I built a Twitch bot in Go that learns how people talk in a channel and occasionally joins in.'
 params:
   image: '/projects/acac/artwork.png'
   repository: 'https://github.com/notarock/a_c_a_c'
@@ -14,44 +14,28 @@ tags:
   - Chatbot
 ---
 
-Some Twitch bots pick up a channel's vocabulary and turn it into funny word
-salads. I wanted my own version of bots like BinyotBot and a_n_i_v: something
-lightweight that learns from chat and occasionally says something ridiculous.
-The name `a_c_a_c` stands for “a cheap aniv clone,” a nod to a_n_i_v.
-
-The bot remembers which words tend to follow each other, then uses those
-patterns to assemble a new message from the chat it has read.
+A bot like BinyotBot or a_n_i_v can sound exactly like everyone else in
+Twitch chat right up until the last word.
+I wanted one of my own, so I wrote `a_c_a_c`. The name stands for “a cheap
+aniv clone.”
 
 {{< acac-preview >}}
 
-## Project overview
+## How it works
 
-Problem
-: I wanted a Twitch bot that could pick up a channel's vocabulary and generate funny word salads.
+The bot builds a reply one word at a time. It uses a Markov chain to
+keep track of which words tend to follow the one it just picked.
 
-My role
-: I created the Go bot and host an instance for channels that request it.
+Say someone writes “I can’t beat this boss” and someone else asks
+“Who ordered this pizza?” When the bot gets to “this”, it can follow
+it with either “boss” or “pizza”. That’s how you might end up with
+“I can’t beat this pizza.”
 
-Status
-: A hosted instance is available, with source code and release binaries for running your own.
-
-Key decision
-: Use Markov chains for generation and plaintext files for chat history, without a database.
-
-Result
-: A working bot with per-channel reply frequency, ignored-bot lists, and filters for generated messages. It runs from a binary or Docker.
-
-## How It Works
-
-At its core, `a_c_a_c` uses Markov chains to learn from chat messages. Every message sent in the channel is read and used to build a probabilistic model of how words connect to each other. When it's time to send a message, the bot generates text by following the chains of words it has learned.
-
-The bot keeps track of two types of messages:
-- **Received messages**: Everything the bot reads from a channel's chat, stored in a plain text file
-- **Sent messages**: Everything the bot itself has said, stored in plaintext
-
-This allows the bot to learn continuously and also provides the option to review what it's been saying (which can be... interesting).
-
-To prevent the bot from learning its own gibberish, there's an `IGNORE_PARROTS` feature that filters out users who simply repeat what the bot just said. This helps keep the learning process somewhat grounded in actual human conversation patterns.
+I keep incoming messages and the bot’s replies in separate text files.
+That way I can see what the bot said without feeding its own replies
+back into the chain. Of course, people in chat sometimes copy the bot
+word for word. I added `IGNORE_PARROTS` to skip messages that match
+its last reply.
 
 ## Configuration and Flexibility
 
@@ -78,7 +62,7 @@ If you're interested in running your own instance or just want to explore how it
 
 ## Hosting and Community
 
-I'm hosting an instance of the bot and can add channels upon request. To have
+You can run the bot yourself with Docker or a release binary from [GitHub](https://github.com/notarock/a_c_a_c/releases). I also host an instance and can add channels on request. To have
 `a_c_a_c` join your Twitch chat, [open a hosting request on GitHub](https://github.com/notarock/a_c_a_c/issues/new).
 
 You can also [join the Discord server](https://discord.gg/YjNAs9k9b8) for hosting
