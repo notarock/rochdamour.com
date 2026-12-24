@@ -12,21 +12,23 @@
   {{ $rack := (resources.Get "homelab.jpeg").Crop "1120x2048 Left" }}
   {{ $small := $rack.Fill "480x540 Bottom q85" }}
   {{ $large := $rack.Fill "1120x1260 Bottom q85" }}
-  <figure class="home-lab">
-    <img
-      src="{{ $large.RelPermalink }}"
-      srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 1120w"
-      sizes="(max-width: 767px) 100vw, (max-width: 1200px) 52vw, 630px"
-      alt="Rack-mounted servers and storage in Roch's home lab"
-      width="1120"
-      height="1260"
-      fetchpriority="high"
-      decoding="async"
-    />
-    <figcaption>
-      <strong><a href="{{ "projects/homelab/" | relURL }}">This site runs here.</a></strong>
-    </figcaption>
-  </figure>
+  <a class="home-lab card-highlight" href="{{ "projects/homelab/" | relURL }}" style="--card-color: {{ partial "card-color.html" "homelab.jpeg" }}">
+    <figure>
+      <img
+        src="{{ $large.RelPermalink }}"
+        srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 1120w"
+        sizes="(max-width: 767px) 100vw, (max-width: 1200px) 52vw, 630px"
+        alt="Rack-mounted servers and storage in Roch's home lab"
+        width="1120"
+        height="1260"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>
+        <strong>This site runs here.</strong>
+      </figcaption>
+    </figure>
+  </a>
 </section>
 
 <section class="mini-padding home-work" aria-labelledby="selected-work">
@@ -37,7 +39,7 @@
   <ul class="home-projects" role="list">
     {{ range (where (where .Site.RegularPages "Section" "projects") "Params.featured" true).ByWeight }}
     <li>
-      <a class="home-project" href="{{ .RelPermalink }}" aria-labelledby="home-project-{{ .File.ContentBaseName }}">
+      <a class="home-project card-highlight" style="--card-color: {{ partial "card-color.html" (.Params.preview_image | default .Params.image) }}" href="{{ .RelPermalink }}" aria-labelledby="home-project-{{ .File.ContentBaseName }}">
         <div>
           <h3 id="home-project-{{ .File.ContentBaseName }}">{{ .Title }}</h3>
           <p>{{ .Summary }}</p>

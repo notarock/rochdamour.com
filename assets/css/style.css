@@ -185,10 +185,10 @@ a:has(.project-card):hover { text-decoration: none; }
 .home-subtitle { font-size: 1.3rem; color: var(--text); margin-bottom: 1.5rem; }
 .home-copy { color: var(--muted); max-width: 48ch; }
 .home-lab { margin: 0 calc(-1 * var(--space)) 0 0; }
+.home-lab figure { margin: 0; }
 .home-lab img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 65%; }
 .home-lab figcaption { margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; }
-.home-lab figcaption strong { display: block; color: var(--text); font-weight: 500; }
-.home-lab figcaption a { text-decoration: underline; text-underline-offset: 0.2em; }
+.home-lab figcaption strong { display: block; color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 .primary-link, .primary-link:visited { display: inline-block; background: var(--accent); color: var(--bg); padding: 0.7rem 1.1rem; border-radius: 4px; font-weight: 500; }
 .primary-link:hover { background: var(--text); color: var(--bg); text-decoration: none; }
@@ -202,21 +202,43 @@ a:has(.project-card):hover { text-decoration: none; }
 .home-project-media > img { display: block; width: 100%; height: auto; }
 .home-project h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
 .home-project > div > p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin: 0; }
-.home-project:hover { text-decoration: none; }
-:is(.home-project, .featured-project, .visual-project) h3 {
-    transition: color 160ms ease;
+/* Animate only the tint, leaving the link geometry and content fixed. */
+.card-highlight {
+    position: relative;
+    isolation: isolate;
 }
-:is(.home-project, .featured-project, .visual-project) img {
-    transition: filter 160ms ease;
+.card-highlight:hover { text-decoration: none; }
+.card-highlight::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -12px;
+    border-radius: 16px;
+    background: var(--card-color, var(--muted));
+    /* Lift dark artwork colors enough to show against the navy page. */
+    background: hsl(from var(--card-color, var(--muted)) h s clamp(52, l, 78));
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 300ms cubic-bezier(0.05, 0, 0, 1),
+                transform 300ms cubic-bezier(0.05, 0, 0, 1);
 }
-:is(.home-project, .featured-project, .visual-project):is(:hover, :focus-visible) h3 {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+@media (hover: hover) {
+    .card-highlight:hover::before {
+        opacity: 0.13;
+        transform: scale(1);
+    }
 }
-:is(.home-project, .featured-project, .visual-project):is(:hover, :focus-visible) img {
-    filter: brightness(1.08);
+.card-highlight:focus-visible::before {
+    opacity: 0.13;
+    transform: scale(1);
+}
+
+/* The lab image already reaches the page edge. */
+.home-lab::before { right: 0; }
+.home-lab:focus-visible { outline-offset: -2px; }
+@media (max-width: 767px) {
+    .home-lab::before { left: 0; }
 }
 
 .project-article { font-size: 1.0625rem; }

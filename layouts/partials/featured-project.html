@@ -1,4 +1,4 @@
-<a class="featured-project" href="{{ .RelPermalink }}" aria-labelledby="featured-{{ .File.ContentBaseName }}">
+<a class="featured-project card-highlight" style="--card-color: {{ partial "card-color.html" (.Params.preview_image | default .Params.image) }}" href="{{ .RelPermalink }}" aria-labelledby="featured-{{ .File.ContentBaseName }}">
   <div class="project-summary">
     <h3 id="featured-{{ .File.ContentBaseName }}">{{ .Title }}</h3>
     <p>{{ .Summary }}</p>

@@ -27,7 +27,7 @@
   {{ if eq $pager.PageNumber 1 }}<h2>More</h2>{{ end }}
   <div class="visual-projects">
     {{ range $visible }}
-    <a class="visual-project" href="{{ .RelPermalink }}" aria-labelledby="visual-{{ .File.ContentBaseName }}">
+    <a class="visual-project card-highlight" style="--card-color: {{ partial "card-color.html" (.Params.preview_image | default .Params.image) }}" href="{{ .RelPermalink }}" aria-labelledby="visual-{{ .File.ContentBaseName }}">
       <div class="visual-project-image{{ if not .Params.preview_image }} project-cover{{ end }}">{{ partial "project-image.html" . }}</div>
       <h3 id="visual-{{ .File.ContentBaseName }}">{{ .Title }}</h3>
       <p>{{ .Summary }}</p>

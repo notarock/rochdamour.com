@@ -1,0 +1,7 @@
+{{- $color := "#aab7c8" -}}
+{{- with resources.Get (strings.TrimPrefix "/" .) -}}
+  {{- with .Colors -}}
+    {{- $color = index . 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $color -}}
